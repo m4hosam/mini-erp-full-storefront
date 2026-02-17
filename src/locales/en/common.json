@@ -129,5 +129,10 @@
   "close_menu": "Close menu",
   "reset_filters": "Reset filters",
   "increase_quantity": "Increase quantity",
-  "decrease_quantity": "Decrease quantity"
+  "decrease_quantity": "Decrease quantity",
+  "unauthorized_title": "Unauthorized",
+  "unauthorized_message": "You don't have permission to access this page",
+  "not_found_title": "Page Not Found",
+  "not_found_message": "The page you're looking for doesn't exist",
+  "return_home": "Return to Home"
 }

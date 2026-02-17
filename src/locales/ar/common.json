@@ -129,5 +129,10 @@
   "close_menu": "إغلاق القائمة",
   "reset_filters": "إعادة ضبط الفلاتر",
   "increase_quantity": "زيادة الكمية",
-  "decrease_quantity": "تقليل الكمية"
+  "decrease_quantity": "تقليل الكمية",
+  "unauthorized_title": "غير مصرح",
+  "unauthorized_message": "ليس لديك صلاحية للوصول إلى هذه الصفحة",
+  "not_found_title": "الصفحة غير موجودة",
+  "not_found_message": "الصفحة التي تبحث عنها غير موجودة",
+  "return_home": "العودة إلى الرئيسية"
 }

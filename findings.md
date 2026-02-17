@@ -28,6 +28,8 @@
 - Installing missing build dependencies from npm is currently blocked by environment DNS/network (`EAI_AGAIN` on `registry.npmjs.org`).
 - Main accessibility gaps were in placeholder-only forms; explicit labels and autocomplete attributes significantly improved keyboard/screen-reader usability.
 - Catalog filtering was issuing API calls on every keystroke; debounced URL param updates reduce request pressure and improve perceived performance.
+- Router fallbacks (403/404) were still hardcoded and embedded in router config; extracting localized page components improves consistency and removes special lint exception.
+- Auth hooks had hardcoded English success/error toasts; moving them to i18n + centralized error handler keeps behavior consistent across locales.
 
 ## Technical Decisions
 | Decision | Rationale |
@@ -41,6 +43,8 @@
 | Use derived values instead of effect-driven form synchronization in checkout | Keeps React hooks lint-compliant (`react-hooks/set-state-in-effect`) and avoids cascading renders |
 | Add skip-link + focus-visible styles + ARIA labels for key controls | Provides practical accessibility baseline while broader audit remains pending |
 | Memoize `ProductCard` and add async image decoding | Minor rendering and image decode improvements on dense catalog grids |
+| Prefetch product details on product-card hover/focus | Makes product-page navigation feel faster with low implementation risk |
+| Standardize phone inputs with `type=\"tel\"` and `inputMode=\"tel\"` | Improves mobile keyboard behavior and form UX for common phone-based flows |
 
 ## Issues Encountered
 | Issue | Resolution |

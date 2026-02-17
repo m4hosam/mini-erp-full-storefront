@@ -57,8 +57,10 @@ Phase 8
 - [x] Validate RTL baseline behavior (direction/language switching)
 - [x] Added accessibility foundations (skip-link, focus-visible rings, ARIA labels for key controls)
 - [x] Accessibility hardening on major forms/pages (explicit labels, autocomplete hints, ARIA/liveregions, control labels)
+- [x] Localize and externalize 403/404 fallback pages for consistency and maintainability
 - [x] Improve checkout UX for authenticated users (saved-address selection without guest redirect side effects)
 - [x] Performance improvement: debounced catalog search and memoized product cards
+- [x] Performance improvement: prefetch product details on product-card hover/focus
 - **Status:** in_progress
 
 ### Phase 8: Testing, Verification, and Delivery
@@ -84,6 +86,8 @@ Phase 8
 | Gate optional account data queries in public pages with `enabled` flags | Prevents guest users from being redirected to login due protected endpoint calls |
 | Prefer derived state over effect-driven autofill in checkout | Avoids React cascading render lint violations and improves predictability |
 | Debounce catalog search query-parameter updates | Reduces excessive API calls while maintaining responsive filtering UX |
+| Move fallback route pages out of router file | Removes inline hardcoded UI, improves i18n coverage, and avoids fast-refresh lint exception |
+| Localize auth hook toasts and use shared error handler | Ensures consistent bilingual feedback and removes ad-hoc error formatting |
 
 ## Errors Encountered
 | Error | Attempt | Resolution |

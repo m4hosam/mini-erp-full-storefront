@@ -120,6 +120,10 @@
   - Added explicit form labels/autocomplete attributes in auth and checkout pages.
   - Added ARIA labels for cart quantity controls and status live-regions for feedback components.
   - Debounced catalog search updates and memoized product cards for reduced UI/API churn.
+  - Added localized dedicated unauthorized/not-found page components and removed inline fallback UI from router.
+  - Added product-detail prefetch on product-card hover/focus.
+  - Added `type=\"tel\"` + input mode hints for phone inputs across auth/checkout/tracking.
+  - Localized auth lifecycle toasts and switched auth mutation error handling to shared mapped error handler.
 - Files created/modified:
   - `src/features/checkout/pages/checkout-page.tsx`
   - `src/features/addresses/hooks/use-addresses.ts`
@@ -130,14 +134,21 @@
   - `src/features/store/components/product-card.tsx`
   - `src/features/auth/pages/login-page.tsx`
   - `src/features/auth/pages/register-page.tsx`
+  - `src/features/auth/hooks/use-login.ts`
+  - `src/features/auth/hooks/use-register.ts`
+  - `src/features/auth/hooks/use-logout.ts`
   - `src/features/store/pages/track-order-page.tsx`
+  - `src/app/pages/not-found-page.tsx`
+  - `src/app/pages/unauthorized-page.tsx`
+  - `src/app/router.tsx`
   - `src/components/common/loading-state.tsx`
   - `src/components/common/empty-state.tsx`
   - `src/locales/en/common.json`
   - `src/locales/ar/common.json`
+  - `src/locales/en/auth.json`
+  - `src/locales/ar/auth.json`
   - `src/locales/en/store.json`
   - `src/locales/ar/store.json`
-  - `src/app/router.tsx`
 
 ### Phase 8: Testing, Verification, and Delivery
 - **Status:** in_progress
@@ -161,6 +172,10 @@
 | Type check (accessibility continuation) | `npx tsc -b` | No TS errors | Passed | PASS |
 | Targeted lint (forms + catalog performance continuation) | `npx eslint src/features/store/pages/catalog-page.tsx src/features/auth/pages/login-page.tsx src/features/auth/pages/register-page.tsx src/features/checkout/pages/checkout-page.tsx src/features/store/components/product-card.tsx src/components/common/loading-state.tsx src/components/common/empty-state.tsx src/features/store/pages/track-order-page.tsx` | No lint errors | Passed | PASS |
 | Type check (forms + catalog performance continuation) | `npx tsc -b` | No TS errors | Passed | PASS |
+| Targeted lint (router fallback + prefetch continuation) | `npx eslint src/app/router.tsx src/app/pages/not-found-page.tsx src/app/pages/unauthorized-page.tsx src/features/store/components/product-card.tsx src/features/store/pages/catalog-page.tsx src/features/auth/pages/login-page.tsx src/features/auth/pages/register-page.tsx src/features/checkout/pages/checkout-page.tsx src/features/store/pages/track-order-page.tsx` | No lint errors | Passed | PASS |
+| Type check (router fallback + prefetch continuation) | `npx tsc -b` | No TS errors | Passed | PASS |
+| Targeted lint (auth hooks localization continuation) | `npx eslint src/app/router.tsx src/app/pages/not-found-page.tsx src/app/pages/unauthorized-page.tsx src/features/store/components/product-card.tsx src/features/store/pages/catalog-page.tsx src/features/auth/pages/login-page.tsx src/features/auth/pages/register-page.tsx src/features/auth/hooks/use-login.ts src/features/auth/hooks/use-register.ts src/features/auth/hooks/use-logout.ts src/features/checkout/pages/checkout-page.tsx src/features/store/pages/track-order-page.tsx` | No lint errors | Passed | PASS |
+| Type check (auth hooks localization continuation) | `npx tsc -b` | No TS errors | Passed | PASS |
 | Build blocker remediation | `npm i -D @rollup/rollup-linux-x64-gnu` | Missing binary installed | Failed with DNS/network error (`EAI_AGAIN`) | BLOCKED |
 | Full build | `npm run build` | Production build succeeds | Failed: missing optional Rollup package in environment | BLOCKED |
 | Full lint | `npx eslint src --max-warnings=0` | Entire project lint-clean | Fails due pre-existing repo-wide lint debt | KNOWN ISSUE |

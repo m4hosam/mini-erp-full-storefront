@@ -2,11 +2,14 @@ import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingCart } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useQueryClient } from '@tanstack/react-query';
 import { localizeText, toLocale } from '@/lib/i18n/localize';
 import { formatCurrency } from '@/lib/utils';
 import type { StoreProductSummary } from '@/features/store/types/store.types';
 import { useCart } from '@/features/cart/stores/use-cart';
 import { StatusPill } from '@/components/common/status-pill';
+import { queryKeys } from '@/lib/query/query-keys';
+import { storeApi } from '@/features/store/api/store-api';
 
 interface ProductCardProps {
   product: StoreProductSummary;
@@ -15,15 +18,27 @@ interface ProductCardProps {
 export const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
   const { t, i18n } = useTranslation(['common', 'store']);
   const { addItem } = useCart();
+  const queryClient = useQueryClient();
   const locale = toLocale(i18n.language);
 
   const productName = localizeText(product.nameEn, product.nameAr, i18n.language);
   const categoryName = product.category
     ? localizeText(product.category.nameEn, product.category.nameAr, i18n.language)
     : '';
+  const prefetchProduct = () => {
+    queryClient.prefetchQuery({
+      queryKey: queryKeys.storeProducts.detail(product.id),
+      queryFn: () => storeApi.getProductById(product.id),
+      staleTime: 60 * 1000,
+    });
+  };
 
   return (
-    <article className="group subtle-grid relative overflow-hidden rounded-3xl border bg-card/80 p-4 backdrop-blur-sm transition hover:-translate-y-1 hover:shadow-xl">
+    <article
+      onMouseEnter={prefetchProduct}
+      onFocusCapture={prefetchProduct}
+      className="group subtle-grid relative overflow-hidden rounded-3xl border bg-card/80 p-4 backdrop-blur-sm transition hover:-translate-y-1 hover:shadow-xl"
+    >
       <div className="relative mb-4 aspect-square overflow-hidden rounded-2xl bg-muted/30">
         {product.imageUrl ? (
           <img

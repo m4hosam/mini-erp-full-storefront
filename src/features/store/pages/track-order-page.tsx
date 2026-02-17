@@ -50,6 +50,8 @@ export function TrackOrderPage() {
             <input
               id="phone"
               required
+              type="tel"
+              inputMode="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               className="h-11 w-full rounded-xl border bg-background px-3 text-sm outline-none ring-primary/30 transition focus:ring"

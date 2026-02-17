@@ -164,6 +164,8 @@ export function CheckoutPage() {
               <input
                 id="checkout-phone"
                 required={!user?.phone}
+                type="tel"
+                inputMode="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder={user?.phone || t('common:phone')}

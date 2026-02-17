@@ -37,6 +37,8 @@ export function LoginPage() {
           <input
             id="login-phone"
             required
+            type="tel"
+            inputMode="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             autoComplete="tel"

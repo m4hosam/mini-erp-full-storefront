@@ -61,6 +61,8 @@ export function RegisterPage() {
           <input
             id="register-phone"
             required
+            type="tel"
+            inputMode="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             autoComplete="tel"

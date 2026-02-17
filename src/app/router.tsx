@@ -1,6 +1,7 @@
-/* eslint-disable react-refresh/only-export-components */
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { AppLayout } from "@/components/layout/app-layout";
+import { UnauthorizedPage } from "@/app/pages/unauthorized-page";
+import { NotFoundPage } from "@/app/pages/not-found-page";
 import { HomePage } from "@/features/store/pages/home-page";
 import { CatalogPage } from "@/features/store/pages/catalog-page";
 import { ProductPage } from "@/features/store/pages/product-page";
@@ -12,34 +13,6 @@ import { MyOrdersPage } from "@/features/orders/pages/my-orders-page";
 import { OrderDetailPage } from "@/features/orders/pages/order-detail-page";
 import { MyAddressesPage } from "@/features/addresses/pages/my-addresses-page";
 import { ProtectedRoute } from "@/components/auth/protected-route";
-
-const UnauthorizedPage = () => (
-  <div className="flex h-screen items-center justify-center">
-    <div className="text-center space-y-4">
-      <h2 className="text-2xl font-bold">403 - Unauthorized</h2>
-      <p className="text-muted-foreground">
-        You don't have permission to access this page
-      </p>
-      <a href="/" className="text-primary hover:underline inline-block">
-        Return to Home
-      </a>
-    </div>
-  </div>
-);
-
-const NotFoundPage = () => (
-  <div className="flex h-screen items-center justify-center">
-    <div className="text-center space-y-4">
-      <h2 className="text-2xl font-bold">404 - Page Not Found</h2>
-      <p className="text-muted-foreground">
-        The page you're looking for doesn't exist
-      </p>
-      <a href="/" className="text-primary hover:underline inline-block">
-        Return to Home
-      </a>
-    </div>
-  </div>
-);
 
 export const router = createBrowserRouter([
   {
