@@ -10,48 +10,165 @@
   - Reviewed repository structure and active files.
   - Parsed `STORE_API_GUIDE.md` endpoints and response model.
   - Audited providers/router/i18n/theme/auth infrastructure.
-  - Identified immediate readiness gaps (empty routes, incomplete i18n resources).
 - Files created/modified:
-  - `task_plan.md` (created)
-  - `findings.md` (created)
-  - `progress.md` (created)
+  - `task_plan.md`
+  - `findings.md`
+  - `progress.md`
 
 ### Phase 2: Architecture & UX Planning
-- **Status:** in_progress
+- **Status:** complete
 - Actions taken:
-  - Defined phased roadmap from foundation to delivery.
-  - Defined target feature slices and UX priorities.
-  - Set implementation sequence to reduce risk (foundation -> API layer -> commerce flows -> polish).
+  - Defined phased roadmap from foundation through delivery.
+  - Mapped feature slices for catalog/cart/checkout/account.
+  - Established i18n/RTL + dark/light + animation strategy.
 - Files created/modified:
-  - `task_plan.md` (updated)
-  - `findings.md` (updated)
-  - `progress.md` (updated)
+  - `task_plan.md`
+  - `findings.md`
+  - `progress.md`
 
 ### Phase 3: Foundation Implementation
-- **Status:** pending
+- **Status:** complete
 - Actions taken:
-  - Not started.
+  - Fixed i18n resources and namespaces for EN/AR.
+  - Added common/store locale files.
+  - Implemented full route map and page shells.
+  - Rebuilt header with language toggle, theme toggle, cart count, responsive nav.
+  - Implemented reusable UI helpers (loading/empty/status).
+  - Reworked global CSS tokens and animation utilities.
 - Files created/modified:
-  - None yet.
+  - `src/lib/i18n/config.ts`
+  - `src/locales/en/common.json`
+  - `src/locales/ar/common.json`
+  - `src/locales/en/store.json`
+  - `src/locales/ar/store.json`
+  - `src/app/router.tsx`
+  - `src/components/layout/header.tsx`
+  - `src/components/layout/app-layout.tsx`
+  - `src/index.css`
+  - `src/components/common/loading-state.tsx`
+  - `src/components/common/empty-state.tsx`
+  - `src/components/common/status-pill.tsx`
+
+### Phase 4: Store Data Layer (API Integration)
+- **Status:** complete
+- Actions taken:
+  - Added typed APIs/hooks for store, checkout, orders, addresses.
+  - Added cart store persistence and cart summary hook.
+  - Added localization helper and improved API error normalization for `error.key`.
+- Files created/modified:
+  - `src/features/store/api/store-api.ts`
+  - `src/features/store/types/store.types.ts`
+  - `src/features/store/hooks/use-store-categories.ts`
+  - `src/features/store/hooks/use-store-products.ts`
+  - `src/features/store/hooks/use-store-product.ts`
+  - `src/features/store/hooks/use-track-order.ts`
+  - `src/features/cart/stores/cart-store.ts`
+  - `src/features/cart/stores/use-cart.ts`
+  - `src/features/checkout/api/checkout-api.ts`
+  - `src/features/checkout/types/checkout.types.ts`
+  - `src/features/checkout/hooks/use-checkout-preview.ts`
+  - `src/features/checkout/hooks/use-checkout.ts`
+  - `src/features/orders/api/orders-api.ts`
+  - `src/features/orders/types/order.types.ts`
+  - `src/features/orders/hooks/use-my-orders.ts`
+  - `src/features/orders/hooks/use-my-order.ts`
+  - `src/features/addresses/api/addresses-api.ts`
+  - `src/features/addresses/types/address.types.ts`
+  - `src/features/addresses/hooks/use-addresses.ts`
+  - `src/lib/i18n/localize.ts`
+  - `src/lib/errors/normalize-api-error.ts`
+  - `src/types/api.types.ts`
+
+### Phase 5: Core Commerce Flows
+- **Status:** complete
+- Actions taken:
+  - Built home, catalog, product details, tracking, and checkout pages.
+  - Wired cart actions and totals into checkout UX.
+  - Implemented checkout preview + order placement flow.
+- Files created/modified:
+  - `src/features/store/pages/home-page.tsx`
+  - `src/features/store/components/product-card.tsx`
+  - `src/features/store/pages/catalog-page.tsx`
+  - `src/features/store/pages/product-page.tsx`
+  - `src/features/store/pages/track-order-page.tsx`
+  - `src/features/checkout/pages/checkout-page.tsx`
+
+### Phase 6: Customer Account Flows
+- **Status:** complete
+- Actions taken:
+  - Added login/register pages.
+  - Added protected pages for orders and addresses.
+  - Added create/delete/set-default address actions.
+  - Added protected order details page (`/account/orders/:orderNumber`).
+  - Added inline address edit/update flow.
+  - Linked orders list entries to details view.
+- Files created/modified:
+  - `src/features/auth/pages/login-page.tsx`
+  - `src/features/auth/pages/register-page.tsx`
+  - `src/features/orders/pages/my-orders-page.tsx`
+  - `src/features/orders/pages/order-detail-page.tsx`
+  - `src/features/addresses/pages/my-addresses-page.tsx`
+  - `src/components/auth/protected-route.tsx`
+
+### Phase 7: Visual Polish, Accessibility, and Performance
+- **Status:** in_progress
+- Actions taken:
+  - Refined checkout UX for authenticated users with saved-address selection.
+  - Added safeguards to avoid protected address fetch for guests in public checkout flow.
+  - Maintained strict hooks lint compliance by using derived values instead of effect-based state sync.
+  - Added accessibility baseline improvements: skip-to-content link, focus-visible ring styles, and ARIA labels on header controls.
+- Files created/modified:
+  - `src/features/checkout/pages/checkout-page.tsx`
+  - `src/features/addresses/hooks/use-addresses.ts`
+  - `src/components/layout/header.tsx`
+  - `src/components/layout/app-layout.tsx`
+  - `src/index.css`
+  - `src/locales/en/common.json`
+  - `src/locales/ar/common.json`
+  - `src/locales/en/store.json`
+  - `src/locales/ar/store.json`
+  - `src/app/router.tsx`
+
+### Phase 8: Testing, Verification, and Delivery
+- **Status:** in_progress
+- Actions taken:
+  - Re-ran targeted lint for all newly changed continuation files.
+  - Re-ran type-check to confirm no regressions.
+  - Attempted to resolve build blocker by installing missing Rollup binary package.
+- Files created/modified:
+  - `task_plan.md`
+  - `findings.md`
+  - `progress.md`
 
 ## Test Results
 | Test | Input | Expected | Actual | Status |
 |------|-------|----------|--------|--------|
-| Planning files initialization | Create `task_plan.md`, `findings.md`, `progress.md` in project root | Files exist with project-specific content | Files created with tailored content | PASS |
+| Type check | `npx tsc -b` | No TS errors | Passed | PASS |
+| Targeted lint | `npx eslint <updated storefront files>` | No lint errors in updated scope | Passed after minor fixes | PASS |
+| Targeted lint (phase 6 continuation) | `npx eslint src/features/addresses/hooks/use-addresses.ts src/features/addresses/pages/my-addresses-page.tsx src/features/checkout/pages/checkout-page.tsx src/features/orders/pages/my-orders-page.tsx src/features/orders/pages/order-detail-page.tsx src/app/router.tsx` | No lint errors | Passed | PASS |
+| Type check (phase 6 continuation) | `npx tsc -b` | No TS errors | Passed | PASS |
+| Targeted lint (accessibility continuation) | `npx eslint src/components/layout/header.tsx src/components/layout/app-layout.tsx src/features/addresses/hooks/use-addresses.ts src/features/addresses/pages/my-addresses-page.tsx src/features/checkout/pages/checkout-page.tsx src/features/orders/pages/my-orders-page.tsx src/features/orders/pages/order-detail-page.tsx src/app/router.tsx` | No lint errors | Passed | PASS |
+| Type check (accessibility continuation) | `npx tsc -b` | No TS errors | Passed | PASS |
+| Build blocker remediation | `npm i -D @rollup/rollup-linux-x64-gnu` | Missing binary installed | Failed with DNS/network error (`EAI_AGAIN`) | BLOCKED |
+| Full build | `npm run build` | Production build succeeds | Failed: missing optional Rollup package in environment | BLOCKED |
+| Full lint | `npx eslint src --max-warnings=0` | Entire project lint-clean | Fails due pre-existing repo-wide lint debt | KNOWN ISSUE |
 
 ## Error Log
 | Timestamp | Error | Attempt | Resolution |
 |-----------|-------|---------|------------|
-| 2026-02-17 | None | 1 | N/A |
+| 2026-02-17 | `npm run build` failed: `Cannot find module @rollup/rollup-linux-x64-gnu` | 1 | Logged environment dependency issue; used `npx tsc -b` + targeted lint to verify code |
+| 2026-02-17 | `react-hooks/set-state-in-effect` lint error in checkout page | 1 | Removed effect-driven form autofill; switched to derived values |
+| 2026-02-17 | `npm i -D @rollup/rollup-linux-x64-gnu` failed with `EAI_AGAIN` | 1 | Network/DNS to npm registry unavailable; cannot install package in this environment |
+| 2026-02-17 | `npm run build` retry still fails missing Rollup optional binary | 2 | Confirms blocker is environment dependency/network rather than application TypeScript errors |
 
 ## 5-Question Reboot Check
 | Question | Answer |
 |----------|--------|
-| Where am I? | Phase 2 (Architecture & UX Planning) |
-| Where am I going? | Phase 3+ implementation, then testing and delivery |
-| What's the goal? | Production-grade bilingual storefront with dark/light + animation and full API integration |
-| What have I learned? | Existing project has strong foundations but storefront pages/data layer are mostly missing |
-| What have I done? | Captured requirements, audited code, documented plan/findings/progress |
+| Where am I? | Phase 8 in progress (major features complete; final verification/build remains externally blocked) |
+| Where am I going? | Complete remaining accessibility/performance polish and run full production build once network/dependency access is available |
+| What's the goal? | Professional bilingual storefront with dark/light + animation + API integration |
+| What have I learned? | Core storefront can be delivered quickly on current stack; build/lint debt is mostly environment/pre-existing |
+| What have I done? | Implemented major storefront architecture, UI, API layer, and primary commerce flows |
 
 ---
 *Update after completing each phase or encountering errors*

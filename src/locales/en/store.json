@@ -12,5 +12,8 @@
   "cash": "Cash",
   "submit_track": "Track now",
   "view_product": "View product",
-  "shop_by_category": "Shop by category"
+  "shop_by_category": "Shop by category",
+  "order_details_title": "Order details",
+  "order_items": "Order items",
+  "back_to_orders": "Back to orders"
 }

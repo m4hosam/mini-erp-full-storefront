@@ -39,8 +39,8 @@ export interface StoreProductsParams {
   limit?: number;
   categoryId?: number;
   search?: string;
-  sortBy?: 'createdAt' | 'salePrice' | 'name' | 'id';
-  sortOrder?: 'ASC' | 'DESC';
+  sortBy?: string;
+  sortOrder?: string;
 }
 
 export interface StoreProductsResponse extends PaginatedResponse<StoreProductSummary> {}

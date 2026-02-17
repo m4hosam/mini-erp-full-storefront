@@ -23,7 +23,7 @@ export function HomePage() {
         <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
           <div className="space-y-6">
             <p className="inline-flex rounded-full border border-primary/30 bg-primary/10 px-4 py-1 text-xs font-medium tracking-[0.14em] text-primary">
-              FreshFlow Storefront
+              {t('common:storefront_name')}
             </p>
             <h1 className="text-4xl font-bold leading-tight md:text-5xl">{t('common:hero_title')}</h1>
             <p className="max-w-2xl text-base text-muted-foreground md:text-lg">{t('common:hero_subtitle')}</p>

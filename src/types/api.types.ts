@@ -5,9 +5,10 @@ export interface ApiResponse<T> {
 }
 
 export interface ApiError {
-  messageKey: string;
+  key?: string;
+  messageKey?: string;
   message: string;
-  details?: Record<string, any>;
+  details?: Record<string, unknown>;
 }
 
 export interface PaginatedResponse<T> {
@@ -36,5 +37,5 @@ export interface SortParams {
 }
 
 export interface FilterParams extends PaginationParams, SortParams {
-  [key: string]: any;
+  [key: string]: unknown;
 }

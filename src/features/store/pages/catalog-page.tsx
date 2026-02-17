@@ -31,8 +31,8 @@ export function CatalogPage() {
     limit: 12,
     categoryId: categoryId ? Number(categoryId) : undefined,
     search: search || undefined,
-    sortBy: sortBy as any,
-    sortOrder: sortOrder as any,
+    sortBy,
+    sortOrder,
   });
 
   const selectedSort = useMemo(() => `${sortBy}-${sortOrder}`, [sortBy, sortOrder]);
@@ -152,7 +152,7 @@ export function CatalogPage() {
               onClick={() => updateParams({ page: String(data.meta.page - 1) })}
               className="rounded-lg border px-3 py-1.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Prev
+              {t('common:page_prev')}
             </button>
             <span className="text-sm font-medium">
               {data.meta.page} / {data.meta.totalPages}
@@ -163,7 +163,7 @@ export function CatalogPage() {
               onClick={() => updateParams({ page: String(data.meta.page + 1) })}
               className="rounded-lg border px-3 py-1.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Next
+              {t('common:page_next')}
             </button>
           </div>
         </section>

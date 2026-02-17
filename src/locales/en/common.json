@@ -69,6 +69,17 @@
   "save": "Save",
   "cancel": "Cancel",
   "required": "Required",
+  "default": "Default",
+  "address_added": "Address added",
+  "checkout_description": "Complete your order details and confirm securely.",
+  "unit": "Unit",
+  "shelf_life": "Shelf life",
+  "storage": "Storage",
+  "storage_cold": "Cold",
+  "storage_regular": "Regular",
+  "days": "days",
+  "page_prev": "Prev",
+  "page_next": "Next",
   "errors": {
     "generic": {
       "title": "Something went wrong",
@@ -106,5 +117,14 @@
       "title": "Server error",
       "message": "A server error occurred. Please try again later."
     }
-  }
+  },
+  "edit": "Edit",
+  "update": "Update",
+  "view": "View",
+  "address_updated": "Address updated",
+  "saved_addresses": "Saved addresses",
+  "use_new_address": "Use new address",
+  "skip_to_content": "Skip to content",
+  "open_menu": "Open menu",
+  "close_menu": "Close menu"
 }

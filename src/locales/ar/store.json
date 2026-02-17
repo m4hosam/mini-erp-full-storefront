@@ -12,5 +12,8 @@
   "cash": "نقداً",
   "submit_track": "تتبع الآن",
   "view_product": "عرض المنتج",
-  "shop_by_category": "تسوق حسب الفئة"
+  "shop_by_category": "تسوق حسب الفئة",
+  "order_details_title": "تفاصيل الطلب",
+  "order_items": "عناصر الطلب",
+  "back_to_orders": "العودة إلى الطلبات"
 }

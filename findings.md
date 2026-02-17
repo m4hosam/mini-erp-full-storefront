@@ -10,46 +10,71 @@
 - Plan thoroughly before implementation.
 
 ## Research Findings
-- Project stack already includes `react@19`, `vite`, `typescript`, `tailwindcss@4`, `@tanstack/react-query`, `zustand`, `react-router-dom`, `react-i18next`, and `sonner`.
-- `STORE_API_GUIDE.md` defines storefront/public endpoints (`/store/categories`, `/store/products`, `/store/products/:id`, `/store/checkout`, `/store/checkout/preview`, `/store/track`) and authenticated endpoints (`/me/orders*`, `/me/addresses*`, `/customer-auth/*`).
-- API responses are wrapped in `{ data, error }`; paginated responses use `{ items, meta }`.
-- Checkout requires header `idempotency-key`.
-- Existing `axiosInstance` already uses `withCredentials: true` and refresh-on-401/403 flow.
-- Existing router has no storefront pages yet (`children: []` under `/`).
-- Existing i18n config is incomplete: resources are currently empty objects, so translations will not resolve correctly.
-- Existing theme provider supports `light | dark | system` and persists to localStorage.
-- Locale files currently include only `auth.json` in EN/AR; a shared `common` namespace is missing.
-- Query key factory already includes `storeCategories` and `storeProducts` keys, which can be reused.
+- Existing stack already supports the needed architecture: React + TypeScript + Tailwind v4 + React Query + Zustand + React Router + i18next.
+- `STORE_API_GUIDE.md` endpoints were implemented for core customer storefront flows:
+  - `/store/categories`, `/store/products`, `/store/products/:id`, `/store/track`
+  - `/store/checkout/preview`, `/store/checkout` (with `idempotency-key`)
+  - `/me/orders`, `/me/orders/:orderNumber`
+  - `/me/addresses`, `/me/addresses/:id`, `/me/addresses/:id/set-default`
+- API error contract in docs uses `error.key`; normalization logic needed adaptation to map `key` into `messageKey`.
+- Existing router and layout were minimal; implemented full route map and page structure.
+- Existing i18n config had empty resources; corrected and expanded with `common` + `store` namespaces in EN/AR.
+- Existing theme provider already persisted dark/light/system; integrated UI toggles in header.
+- Public checkout must not eagerly call protected `/me/addresses`; otherwise axios refresh interceptor may redirect guests to `/login`.
+- Account UX depth can be implemented cleanly with current APIs by adding:
+  - Order details route via `/me/orders/:orderNumber`
+  - Inline address update via `PATCH /me/addresses/:id`
+  - Optional saved-address selection in checkout for authenticated users
+- Installing missing build dependencies from npm is currently blocked by environment DNS/network (`EAI_AGAIN` on `registry.npmjs.org`).
 
 ## Technical Decisions
 | Decision | Rationale |
 |----------|-----------|
-| Keep feature-sliced architecture (`features/store`, `features/cart`, `features/checkout`, `features/orders`, `features/addresses`) | Clear ownership boundaries and scalable maintenance |
-| Use React Query for all server state and mutations | Existing setup already present and consistent with current code |
-| Keep cart state in Zustand with local persistence | Best UX for guest + logged-in continuity and fast interaction |
-| Use i18next namespaces (`common`, `store`, `checkout`, `auth`, `orders`, `addresses`) | Prevent oversized translation files and simplify ownership |
-| Implement RTL via `dir` + logical spacing utilities + targeted CSS overrides | Ensures Arabic layout parity without duplicating components |
-| Use custom CSS tokens on top of Tailwind utility system | Enables professional visual identity while preserving implementation speed |
+| Keep feature-sliced architecture (`store`, `cart`, `checkout`, `orders`, `addresses`, `auth`) | Clear ownership boundaries and scalable maintenance |
+| Use React Query for server data + mutations | Consistent with existing setup and cache strategy |
+| Use Zustand persisted cart store | Supports smooth guest shopping and session continuity |
+| Implement localization helper for API bilingual fields | Avoid repeated language branching in UI components |
+| Build checkout page as cart + form + preview + submit | Reduces navigation friction and keeps conversion flow simple |
+| Add custom visual utilities (`hero-shell`, `brand-orb`, `animate-fade-up`) | Delivers a more premium UI than generic utility-only styling |
+| Use derived values instead of effect-driven form synchronization in checkout | Keeps React hooks lint-compliant (`react-hooks/set-state-in-effect`) and avoids cascading renders |
+| Add skip-link + focus-visible styles + ARIA labels for key controls | Provides practical accessibility baseline while broader audit remains pending |
 
 ## Issues Encountered
 | Issue | Resolution |
 |-------|------------|
-| Skill session catchup produced no explicit output | Treated as clean state; proceeded with normal planning initialization |
+| `npm run build` fails in this environment due missing optional Rollup binary (`@rollup/rollup-linux-x64-gnu`) | Logged as environment/dependency issue; validated correctness with `npx tsc -b` and targeted lint |
+| Full-project lint includes substantial pre-existing `no-explicit-any` violations outside new storefront scope | Scoped lint validation to updated/new storefront files |
+| Attempt to install missing Rollup binary failed with `EAI_AGAIN` | External network/DNS limitation in this environment; cannot self-resolve without connectivity |
 
 ## Resources
 - `STORE_API_GUIDE.md`
-- `package.json`
-- `src/app/router.tsx`
 - `src/lib/api/axios-instance.ts`
 - `src/lib/i18n/config.ts`
-- `src/app/providers/theme-provider.tsx`
-- `src/index.css`
-- `src/locales/en/auth.json`
-- `src/locales/ar/auth.json`
+- `src/lib/i18n/localize.ts`
+- `src/app/router.tsx`
+- `src/components/layout/header.tsx`
+- `src/components/layout/app-layout.tsx`
+- `src/features/store/api/store-api.ts`
+- `src/features/checkout/api/checkout-api.ts`
+- `src/features/orders/api/orders-api.ts`
+- `src/features/addresses/api/addresses-api.ts`
+- `src/features/cart/stores/cart-store.ts`
+- `src/features/checkout/pages/checkout-page.tsx`
+- `src/features/store/pages/home-page.tsx`
+- `src/features/store/pages/catalog-page.tsx`
+- `src/features/store/pages/product-page.tsx`
+- `src/features/store/pages/track-order-page.tsx`
+- `src/features/orders/pages/my-orders-page.tsx`
+- `src/features/addresses/pages/my-addresses-page.tsx`
+- `src/locales/en/common.json`
+- `src/locales/ar/common.json`
+- `src/locales/en/store.json`
+- `src/locales/ar/store.json`
 
 ## Visual/Browser Findings
-- No browser/image inspection performed in this session.
-- The current UI surface is largely scaffolded and needs a full storefront visual implementation.
+- Visual direction implemented with atmospheric gradients, soft glass surfaces, and staggered reveal animations.
+- Responsive structure implemented for mobile/desktop header behavior with a collapsible mobile menu.
+- RTL behavior is wired via i18n language switching and `dir` updates.
 
 ---
 *Update this file after every 2 view/browser/search operations*

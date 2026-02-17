@@ -69,6 +69,17 @@
   "save": "حفظ",
   "cancel": "إلغاء",
   "required": "مطلوب",
+  "default": "افتراضي",
+  "address_added": "تمت إضافة العنوان",
+  "checkout_description": "أكمل تفاصيل الطلب ثم أكد العملية بأمان.",
+  "unit": "الوحدة",
+  "shelf_life": "مدة الصلاحية",
+  "storage": "التخزين",
+  "storage_cold": "مبرد",
+  "storage_regular": "عادي",
+  "days": "أيام",
+  "page_prev": "السابق",
+  "page_next": "التالي",
   "errors": {
     "generic": {
       "title": "حدث خطأ",
@@ -106,5 +117,14 @@
       "title": "خطأ في الخادم",
       "message": "حدث خطأ في الخادم. يرجى المحاولة لاحقاً."
     }
-  }
+  },
+  "edit": "تعديل",
+  "update": "تحديث",
+  "view": "عرض",
+  "address_updated": "تم تحديث العنوان",
+  "saved_addresses": "العناوين المحفوظة",
+  "use_new_address": "استخدام عنوان جديد",
+  "skip_to_content": "تخطى إلى المحتوى",
+  "open_menu": "فتح القائمة",
+  "close_menu": "إغلاق القائمة"
 }

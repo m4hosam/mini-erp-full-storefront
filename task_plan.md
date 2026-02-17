@@ -4,7 +4,7 @@
 Build a production-grade, bilingual (English/Arabic), responsive e-commerce storefront with polished UI/UX, dark/light theming, and end-to-end integration with `STORE_API_GUIDE.md` APIs.
 
 ## Current Phase
-Phase 2
+Phase 8
 
 ## Phases
 
@@ -20,72 +20,78 @@ Phase 2
 - [x] Define storefront feature slices (catalog, cart, checkout, tracking, account)
 - [x] Define i18n/RTL strategy and dark/light UX behavior
 - [x] Define animation and design-system guidelines for consistency
-- **Status:** in_progress
+- **Status:** complete
 
 ### Phase 3: Foundation Implementation
-- [ ] Fix i18n bootstrap/resources and add shared `common` translations (EN/AR)
-- [ ] Establish route map and page shells (home, catalog, product, cart/checkout, track, auth, account)
-- [ ] Implement global layout polish (header, mobile nav, language switch, theme toggle)
-- [ ] Add reusable UI primitives for loading/empty/error states
-- **Status:** pending
+- [x] Fix i18n bootstrap/resources and add shared translations (EN/AR)
+- [x] Establish route map and page shells (home, catalog, product, checkout, track, auth, account)
+- [x] Implement global layout polish (header, mobile nav, language switch, theme toggle)
+- [x] Add reusable UI primitives for loading/empty/status states
+- **Status:** complete
 
 ### Phase 4: Store Data Layer (API Integration)
-- [ ] Create typed DTOs for store, checkout, tracking, orders, addresses
-- [ ] Implement API modules for `/store/*`, `/me/orders*`, `/me/addresses*`
-- [ ] Build React Query hooks and key usage for read/write flows
-- [ ] Implement robust API error handling and user-friendly message mapping
-- **Status:** pending
+- [x] Create typed DTOs for store, checkout, tracking, orders, addresses
+- [x] Implement API modules for `/store/*`, `/me/orders*`, `/me/addresses*`
+- [x] Build React Query hooks and query key usage for read/write flows
+- [x] Align error normalization with documented API `error.key`
+- **Status:** complete
 
 ### Phase 5: Core Commerce Flows
-- [ ] Catalog page: categories, filters, sorting, pagination, search
-- [ ] Product details page with localized content and CTA to cart
-- [ ] Cart experience with quantity controls and totals
-- [ ] Checkout preview + checkout submit with required `idempotency-key`
-- [ ] Public order tracking flow
-- **Status:** pending
+- [x] Catalog page: categories, filters, sorting, pagination, search
+- [x] Product details page with localized content and add-to-cart
+- [x] Cart experience with quantity controls and totals (on checkout page)
+- [x] Checkout preview + checkout submit with required `idempotency-key`
+- [x] Public order tracking flow
+- **Status:** complete
 
 ### Phase 6: Customer Account Flows
-- [ ] Login/signup UX integration and route guards
-- [ ] My orders list + order details
-- [ ] Address management CRUD + set-default
-- [ ] Profile/logout UX consistency
-- **Status:** pending
+- [x] Login/signup route pages with existing auth hooks
+- [x] My orders page (list view)
+- [x] Addresses page (list/create/delete/set-default)
+- [x] Enhance account UX depth (order details page, address edit flow)
+- **Status:** complete
 
 ### Phase 7: Visual Polish, Accessibility, and Performance
-- [ ] Refine custom CSS theme tokens and visual hierarchy for both modes
-- [ ] Add purposeful animations (hero reveal, card stagger, skeleton transitions)
-- [ ] Validate RTL mirroring and Arabic typography readability
-- [ ] Improve accessibility (focus states, contrast, keyboard navigation, reduced motion)
-- [ ] Optimize loading states and perceived performance
-- **Status:** pending
+- [x] Refine custom CSS theme tokens and visual hierarchy for both modes
+- [x] Add purposeful animations (hero reveal, card stagger, motion utilities)
+- [x] Validate RTL baseline behavior (direction/language switching)
+- [x] Added accessibility foundations (skip-link, focus-visible rings, ARIA labels for key controls)
+- [ ] Full accessibility audit (keyboard + contrast pass on every page)
+- [x] Improve checkout UX for authenticated users (saved-address selection without guest redirect side effects)
+- [ ] Performance tuning with measured profiling
+- **Status:** in_progress
 
 ### Phase 8: Testing, Verification, and Delivery
-- [ ] Verify all required API flows against `STORE_API_GUIDE.md`
-- [ ] Run lint/build and fix issues
-- [ ] Perform responsive QA (mobile/tablet/desktop)
-- [ ] Confirm EN/AR parity + dark/light parity
-- [ ] Final delivery summary with known limitations
-- **Status:** pending
+- [x] Type-check run (`npx tsc -b`)
+- [x] Targeted lint run for updated/new storefront files
+- [ ] Full-project lint cleanup (pre-existing repo lint debt)
+- [ ] Full production build in this environment (blocked by missing optional Rollup binary + restricted network for package install)
+- **Status:** in_progress
 
 ## Key Questions
 1. Should checkout require login by policy or continue supporting guest checkout as documented?
-2. Do we keep all customer account pages inside storefront routes or separate a dedicated account section?
-3. Which pages should be prioritized for first release if API or time constraints emerge?
+2. Should we prioritize full order details and address edit UX next, or product discovery enhancements first?
+3. Do you want coupon/discount messaging expanded in UI now or in the next iteration?
 
 ## Decisions Made
 | Decision | Rationale |
 |----------|-----------|
 | Reuse existing React + Vite + Tailwind v4 stack | Fastest path with current project setup and dependencies already installed |
-| Keep the existing axios interceptor/refresh strategy | Already aligned with API auth note (`/customer-auth/refresh` on 401) |
-| Treat this as storefront-first implementation, not ERP admin UI | User goal is customer-facing e-commerce experience |
-| Plan in phases before coding | Explicit user requirement and reduces rework for a large multi-feature scope |
+| Keep existing axios interceptor/refresh strategy | Already aligned with API auth note (`/customer-auth/refresh` on 401) |
+| Introduce feature slices for store/cart/checkout/orders/addresses | Cleaner boundaries and easier iterative delivery |
+| Implement bilingual UI via i18next namespaces + localized API field helper | Keeps static/dynamic text consistent in EN/AR |
+| Use checkout page as cart + order finalization hub | Reduces flow complexity for initial professional MVP |
+| Gate optional account data queries in public pages with `enabled` flags | Prevents guest users from being redirected to login due protected endpoint calls |
+| Prefer derived state over effect-driven autofill in checkout | Avoids React cascading render lint violations and improves predictability |
 
 ## Errors Encountered
 | Error | Attempt | Resolution |
 |-------|---------|------------|
-| None so far | 1 | N/A |
+| `npm run build` failed with missing `@rollup/rollup-linux-x64-gnu` | 1 | Documented environment dependency issue; validated via `npx tsc -b` and targeted lint instead |
+| `react-hooks/set-state-in-effect` in checkout autofill implementation | 1 | Replaced effect-based state synchronization with derived values and conditional inputs |
+| `npm i -D @rollup/rollup-linux-x64-gnu` failed (`EAI_AGAIN`) | 1 | Network/DNS to npm registry unavailable in this environment; build blocker remains external |
+| `npm run build` retry after attempted install still fails missing Rollup binary | 2 | Confirms unresolved external dependency problem in current environment |
 
 ## Notes
 - Source of truth for API contracts: `STORE_API_GUIDE.md`.
-- Existing structure is scaffold-level; most storefront routes/pages still need implementation.
-- Prioritize UX quality and maintainable feature-sliced code organization.
+- A substantial storefront implementation is now in place; remaining work is polish depth and full-environment build/lint cleanup.

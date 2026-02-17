@@ -1,0 +1,103 @@
+import { useState } from 'react';
+import { Link, Navigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useRegister } from '@/features/auth/hooks/use-register';
+import { useAuthStore } from '@/features/auth/stores/auth-store';
+
+export function RegisterPage() {
+  const { t } = useTranslation(['common', 'auth']);
+  const registerMutation = useRegister();
+  const { isAuthenticated } = useAuthStore();
+
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
+  const [address, setAddress] = useState('');
+  const [addressDetails, setAddressDetails] = useState('');
+  const [area, setArea] = useState('');
+
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-lg space-y-6 rounded-3xl border bg-card/70 p-6 md:p-8">
+      <div className="space-y-1 text-center">
+        <h1 className="text-2xl font-semibold">{t('auth:create_account')}</h1>
+        <p className="text-sm text-muted-foreground">{t('auth:register_description')}</p>
+      </div>
+
+      <form
+        className="space-y-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          registerMutation.mutate({
+            name,
+            phone,
+            password,
+            address,
+            addressDetails: addressDetails || undefined,
+            area: area || undefined,
+          });
+        }}
+      >
+        <input
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder={t('auth:name')}
+          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+        />
+        <input
+          required
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          placeholder={t('auth:phone')}
+          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+        />
+        <input
+          required
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder={t('auth:password')}
+          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+        />
+        <input
+          required
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+          placeholder={t('auth:address')}
+          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+        />
+        <input
+          value={addressDetails}
+          onChange={(e) => setAddressDetails(e.target.value)}
+          placeholder={t('auth:address_details')}
+          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+        />
+        <input
+          value={area}
+          onChange={(e) => setArea(e.target.value)}
+          placeholder={t('auth:area')}
+          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+        />
+
+        <button
+          type="submit"
+          disabled={registerMutation.isPending}
+          className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-70"
+        >
+          {registerMutation.isPending ? t('common:loading') : t('auth:register_button')}
+        </button>
+      </form>
+
+      <p className="text-center text-sm text-muted-foreground">
+        {t('auth:already_have_account')}{' '}
+        <Link to="/login" className="font-medium text-primary hover:underline">
+          {t('common:login')}
+        </Link>
+      </p>
+    </div>
+  );
+}
