@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ChangeEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Button, Input, Select } from 'antd';
 import { PageHeader } from '@/components/layout/page-header';
 import { useStoreCategories } from '@/features/store/hooks/use-store-categories';
 import { useStoreProducts } from '@/features/store/hooks/use-store-products';
@@ -74,10 +76,10 @@ export function CatalogPage() {
           <label htmlFor="catalog-search" className="sr-only">
             {t('common:search')}
           </label>
-          <input
+          <Input
             id="catalog-search"
             value={searchInput}
-            onChange={(e) => {
+            onChange={(e: ChangeEvent<HTMLInputElement>) => {
               const nextValue = e.target.value;
               setSearchInput(nextValue);
 
@@ -91,57 +93,54 @@ export function CatalogPage() {
             }}
             placeholder={t('common:search_placeholder')}
             aria-label={t('common:search')}
-            className="h-11 rounded-xl border bg-background px-3 text-sm outline-none ring-primary/30 transition focus:ring"
+            size="large"
+            className="!h-11 !rounded-xl"
           />
 
           <label htmlFor="catalog-category" className="sr-only">
             {t('common:categories')}
           </label>
-          <select
+          <Select
             id="catalog-category"
-            value={categoryId || ''}
-            onChange={(e) => updateParams({ categoryId: e.target.value || undefined })}
+            value={categoryId || undefined}
+            onChange={(value: string | undefined) => updateParams({ categoryId: value || undefined })}
             aria-label={t('common:categories')}
-            className="h-11 rounded-xl border bg-background px-3 text-sm outline-none ring-primary/30 transition focus:ring"
-          >
-            <option value="">{t('common:categories')}</option>
-            {(categories || []).map((category) => (
-              <option value={String(category.id)} key={category.id}>
-                {localizeText(category.nameEn, category.nameAr, i18n.language)}
-              </option>
-            ))}
-          </select>
+            allowClear
+            placeholder={t('common:categories')}
+            size="large"
+            options={(categories || []).map((category) => ({
+              value: String(category.id),
+              label: localizeText(category.nameEn, category.nameAr, i18n.language),
+            }))}
+          />
 
           <label htmlFor="catalog-sort" className="sr-only">
             {t('common:sort')}
           </label>
-          <select
+          <Select
             id="catalog-sort"
             value={selectedSort}
-            onChange={(e) => {
-              const [nextSortBy, nextSortOrder] = e.target.value.split('-');
+            onChange={(value: string) => {
+              const [nextSortBy, nextSortOrder] = value.split('-');
               updateParams({ sortBy: nextSortBy, sortOrder: nextSortOrder });
             }}
             aria-label={t('common:sort')}
-            className="h-11 rounded-xl border bg-background px-3 text-sm outline-none ring-primary/30 transition focus:ring"
-          >
-            {SORT_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {t(option.key)}
-              </option>
-            ))}
-          </select>
+            size="large"
+            options={SORT_OPTIONS.map((option) => ({
+              value: option.value,
+              label: t(option.key),
+            }))}
+          />
 
-          <button
-            type="button"
+          <Button
             onClick={() => {
               setSearchInput('');
               setSearchParams(new URLSearchParams());
             }}
-            className="h-11 rounded-xl border px-3 text-sm font-medium transition hover:bg-muted"
+            className="!h-11 !rounded-xl !border !text-sm !font-medium"
           >
             {t('common:reset_filters')}
-          </button>
+          </Button>
         </div>
       </section>
 

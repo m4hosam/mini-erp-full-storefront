@@ -1,15 +1,28 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Controller, useForm } from 'react-hook-form';
+import { Button, Input } from 'antd';
 import { PageHeader } from '@/components/layout/page-header';
 import { useTrackOrder } from '@/features/store/hooks/use-track-order';
 import { useSimpleErrorHandler } from '@/hooks/use-error-handler';
+import { trackOrderSchema, type TrackOrderSchema } from '@/features/store/schemas/track-order.schema';
 
 export function TrackOrderPage() {
   const { t } = useTranslation(['common', 'store']);
-  const [orderNumber, setOrderNumber] = useState('');
-  const [phone, setPhone] = useState('');
   const trackMutation = useTrackOrder();
   const showError = useSimpleErrorHandler();
+
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<TrackOrderSchema>({
+    resolver: zodResolver(trackOrderSchema),
+    defaultValues: {
+      orderNumber: '',
+      phone: '',
+    },
+  });
 
   const tracked = trackMutation.data;
 
@@ -19,52 +32,66 @@ export function TrackOrderPage() {
 
       <section className="grid gap-6 lg:grid-cols-[420px_1fr]">
         <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            trackMutation.mutate(
-              { orderNumber, phone },
-              {
-                onError: (error) => showError(error),
-              }
-            );
-          }}
+          onSubmit={handleSubmit((values) =>
+            trackMutation.mutate(values, {
+              onError: (error) => showError(error),
+            })
+          )}
           className="space-y-4 rounded-3xl border bg-card/60 p-5"
+          noValidate
         >
           <div className="space-y-1">
             <label htmlFor="orderNumber" className="text-sm font-medium">
               {t('common:order_number')}
             </label>
-            <input
-              id="orderNumber"
-              required
-              value={orderNumber}
-              onChange={(e) => setOrderNumber(e.target.value)}
-              className="h-11 w-full rounded-xl border bg-background px-3 text-sm outline-none ring-primary/30 transition focus:ring"
+            <Controller
+              name="orderNumber"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  {...field}
+                  id="orderNumber"
+                  size="large"
+                  status={errors.orderNumber ? 'error' : undefined}
+                  className="!h-11 !rounded-xl"
+                />
+              )}
             />
+            {errors.orderNumber ? <p className="text-xs text-destructive">{errors.orderNumber.message}</p> : null}
           </div>
 
           <div className="space-y-1">
             <label htmlFor="phone" className="text-sm font-medium">
               {t('common:phone')}
             </label>
-            <input
-              id="phone"
-              required
-              type="tel"
-              inputMode="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className="h-11 w-full rounded-xl border bg-background px-3 text-sm outline-none ring-primary/30 transition focus:ring"
+            <Controller
+              name="phone"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  {...field}
+                  id="phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  size="large"
+                  status={errors.phone ? 'error' : undefined}
+                  className="!h-11 !rounded-xl"
+                />
+              )}
             />
+            {errors.phone ? <p className="text-xs text-destructive">{errors.phone.message}</p> : null}
           </div>
 
-          <button
-            type="submit"
-            disabled={trackMutation.isPending}
-            className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-70"
+          <Button
+            htmlType="submit"
+            type="primary"
+            block
+            loading={trackMutation.isPending}
+            className="!h-11 !rounded-xl !text-sm !font-semibold"
           >
             {trackMutation.isPending ? t('common:loading') : t('store:submit_track')}
-          </button>
+          </Button>
         </form>
 
         <div className="rounded-3xl border bg-card/30 p-5">

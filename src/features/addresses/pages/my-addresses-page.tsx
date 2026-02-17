@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Controller, useForm } from 'react-hook-form';
+import { Button, Input } from 'antd';
 import { PageHeader } from '@/components/layout/page-header';
 import {
   useAddresses,
@@ -12,6 +15,7 @@ import {
 import { LoadingState } from '@/components/common/loading-state';
 import { EmptyState } from '@/components/common/empty-state';
 import { useSimpleErrorHandler } from '@/hooks/use-error-handler';
+import { addressSchema, type AddressFormSchema } from '@/features/addresses/schemas/address.schema';
 
 export function MyAddressesPage() {
   const { t } = useTranslation(['common', 'store']);
@@ -22,13 +26,35 @@ export function MyAddressesPage() {
   const setDefaultAddress = useSetDefaultAddress();
   const showError = useSimpleErrorHandler();
 
-  const [address, setAddress] = useState('');
-  const [addressDetails, setAddressDetails] = useState('');
-  const [area, setArea] = useState('');
   const [editingId, setEditingId] = useState<number | null>(null);
-  const [editAddress, setEditAddress] = useState('');
-  const [editAddressDetails, setEditAddressDetails] = useState('');
-  const [editArea, setEditArea] = useState('');
+
+  const {
+    control: createControl,
+    handleSubmit: handleCreateSubmit,
+    reset: resetCreateForm,
+    formState: { errors: createErrors },
+  } = useForm<AddressFormSchema>({
+    resolver: zodResolver(addressSchema),
+    defaultValues: {
+      address: '',
+      addressDetails: '',
+      area: '',
+    },
+  });
+
+  const {
+    control: editControl,
+    handleSubmit: handleEditSubmit,
+    reset: resetEditForm,
+    formState: { errors: editErrors },
+  } = useForm<AddressFormSchema>({
+    resolver: zodResolver(addressSchema),
+    defaultValues: {
+      address: '',
+      addressDetails: '',
+      area: '',
+    },
+  });
 
   if (isLoading) {
     return <LoadingState label={t('common:loading')} />;
@@ -43,52 +69,83 @@ export function MyAddressesPage() {
       <section className="rounded-2xl border bg-card/60 p-4">
         <form
           className="grid gap-3 md:grid-cols-4"
-          onSubmit={(e) => {
-            e.preventDefault();
+          onSubmit={handleCreateSubmit((values) => {
             createAddress.mutate(
               {
-                address,
-                addressDetails: addressDetails || undefined,
-                area: area || undefined,
+                address: values.address,
+                addressDetails: values.addressDetails || undefined,
+                area: values.area || undefined,
               },
               {
                 onSuccess: () => {
-                  setAddress('');
-                  setAddressDetails('');
-                  setArea('');
+                  resetCreateForm();
                   toast.success(t('common:address_added'));
                 },
                 onError: (error) => showError(error),
               }
             );
-          }}
+          })}
+          noValidate
         >
-          <input
-            required
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            placeholder={t('common:address')}
-            className="h-11 rounded-xl border bg-background px-3 text-sm"
-          />
-          <input
-            value={addressDetails}
-            onChange={(e) => setAddressDetails(e.target.value)}
-            placeholder={t('common:address_details')}
-            className="h-11 rounded-xl border bg-background px-3 text-sm"
-          />
-          <input
-            value={area}
-            onChange={(e) => setArea(e.target.value)}
-            placeholder={t('common:area')}
-            className="h-11 rounded-xl border bg-background px-3 text-sm"
-          />
-          <button
-            type="submit"
-            disabled={createAddress.isPending}
-            className="h-11 rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground"
+          <div className="space-y-1 md:col-span-1">
+            <Controller
+              name="address"
+              control={createControl}
+              render={({ field }) => (
+                <Input
+                  {...field}
+                  placeholder={t('common:address')}
+                  size="large"
+                  status={createErrors.address ? 'error' : undefined}
+                  className="!h-11 !rounded-xl"
+                />
+              )}
+            />
+            {createErrors.address ? <p className="text-xs text-destructive">{createErrors.address.message}</p> : null}
+          </div>
+
+          <div className="space-y-1 md:col-span-1">
+            <Controller
+              name="addressDetails"
+              control={createControl}
+              render={({ field }) => (
+                <Input
+                  {...field}
+                  placeholder={t('common:address_details')}
+                  size="large"
+                  status={createErrors.addressDetails ? 'error' : undefined}
+                  className="!h-11 !rounded-xl"
+                />
+              )}
+            />
+            {createErrors.addressDetails ? <p className="text-xs text-destructive">{createErrors.addressDetails.message}</p> : null}
+          </div>
+
+          <div className="space-y-1 md:col-span-1">
+            <Controller
+              name="area"
+              control={createControl}
+              render={({ field }) => (
+                <Input
+                  {...field}
+                  placeholder={t('common:area')}
+                  size="large"
+                  status={createErrors.area ? 'error' : undefined}
+                  className="!h-11 !rounded-xl"
+                />
+              )}
+            />
+            {createErrors.area ? <p className="text-xs text-destructive">{createErrors.area.message}</p> : null}
+          </div>
+
+          <Button
+            htmlType="submit"
+            type="primary"
+            loading={createAddress.isPending}
+            className="!h-11 !rounded-xl !text-sm !font-medium"
           >
             {createAddress.isPending ? t('common:loading') : t('common:save')}
-          </button>
+          </Button>
         </form>
       </section>
 
@@ -107,59 +164,62 @@ export function MyAddressesPage() {
                     </p>
                   </div>
                   <div className="flex gap-2">
-                    <button
-                      type="button"
+                    <Button
+                      type="default"
                       onClick={() => {
                         setEditingId(item.id);
-                        setEditAddress(item.address);
-                        setEditAddressDetails(item.addressDetails || '');
-                        setEditArea(item.area || '');
+                        resetEditForm({
+                          address: item.address,
+                          addressDetails: item.addressDetails || '',
+                          area: item.area || '',
+                        });
                       }}
-                      className="rounded-lg border px-3 py-1.5 text-xs"
+                      className="!rounded-lg !px-3 !py-1.5 !text-xs"
                     >
                       {t('common:edit')}
-                    </button>
+                    </Button>
+
                     {!item.isDefault ? (
-                      <button
-                        type="button"
+                      <Button
+                        type="default"
                         onClick={() =>
                           setDefaultAddress.mutate(item.id, {
                             onError: (error) => showError(error),
                           })
                         }
-                        className="rounded-lg border px-3 py-1.5 text-xs"
+                        className="!rounded-lg !px-3 !py-1.5 !text-xs"
                       >
                         {t('common:set_default')}
-                      </button>
+                      </Button>
                     ) : (
                       <span className="rounded-lg border bg-primary/10 px-3 py-1.5 text-xs text-primary">{t('common:default')}</span>
                     )}
-                    <button
-                      type="button"
+
+                    <Button
+                      type="default"
                       onClick={() =>
                         deleteAddress.mutate(item.id, {
                           onError: (error) => showError(error),
                         })
                       }
-                      className="rounded-lg border px-3 py-1.5 text-xs"
+                      className="!rounded-lg !px-3 !py-1.5 !text-xs"
                     >
                       {t('common:delete')}
-                    </button>
+                    </Button>
                   </div>
                 </div>
 
                 {editingId === item.id ? (
                   <form
                     className="grid gap-2 rounded-xl border bg-background/70 p-3 md:grid-cols-4"
-                    onSubmit={(e) => {
-                      e.preventDefault();
+                    onSubmit={handleEditSubmit((values) => {
                       updateAddress.mutate(
                         {
                           id: item.id,
                           payload: {
-                            address: editAddress,
-                            addressDetails: editAddressDetails || undefined,
-                            area: editArea || undefined,
+                            address: values.address,
+                            addressDetails: values.addressDetails || undefined,
+                            area: values.area || undefined,
                           },
                         },
                         {
@@ -170,39 +230,74 @@ export function MyAddressesPage() {
                           onError: (error) => showError(error),
                         }
                       );
-                    }}
+                    })}
+                    noValidate
                   >
-                    <input
-                      required
-                      value={editAddress}
-                      onChange={(e) => setEditAddress(e.target.value)}
-                      className="h-10 rounded-lg border bg-background px-3 text-sm"
-                    />
-                    <input
-                      value={editAddressDetails}
-                      onChange={(e) => setEditAddressDetails(e.target.value)}
-                      className="h-10 rounded-lg border bg-background px-3 text-sm"
-                    />
-                    <input
-                      value={editArea}
-                      onChange={(e) => setEditArea(e.target.value)}
-                      className="h-10 rounded-lg border bg-background px-3 text-sm"
-                    />
+                    <div className="space-y-1">
+                      <Controller
+                        name="address"
+                        control={editControl}
+                        render={({ field }) => (
+                          <Input
+                            {...field}
+                            size="large"
+                            status={editErrors.address ? 'error' : undefined}
+                            className="!h-10 !rounded-lg"
+                          />
+                        )}
+                      />
+                      {editErrors.address ? <p className="text-xs text-destructive">{editErrors.address.message}</p> : null}
+                    </div>
+
+                    <div className="space-y-1">
+                      <Controller
+                        name="addressDetails"
+                        control={editControl}
+                        render={({ field }) => (
+                          <Input
+                            {...field}
+                            size="large"
+                            status={editErrors.addressDetails ? 'error' : undefined}
+                            className="!h-10 !rounded-lg"
+                          />
+                        )}
+                      />
+                      {editErrors.addressDetails ? <p className="text-xs text-destructive">{editErrors.addressDetails.message}</p> : null}
+                    </div>
+
+                    <div className="space-y-1">
+                      <Controller
+                        name="area"
+                        control={editControl}
+                        render={({ field }) => (
+                          <Input
+                            {...field}
+                            size="large"
+                            status={editErrors.area ? 'error' : undefined}
+                            className="!h-10 !rounded-lg"
+                          />
+                        )}
+                      />
+                      {editErrors.area ? <p className="text-xs text-destructive">{editErrors.area.message}</p> : null}
+                    </div>
+
                     <div className="flex items-center gap-2">
-                      <button
-                        type="submit"
-                        disabled={updateAddress.isPending}
-                        className="flex-1 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground"
+                      <Button
+                        htmlType="submit"
+                        type="primary"
+                        loading={updateAddress.isPending}
+                        className="!flex-1 !rounded-lg !px-3 !py-2 !text-xs !font-medium"
                       >
                         {updateAddress.isPending ? t('common:loading') : t('common:update')}
-                      </button>
-                      <button
-                        type="button"
+                      </Button>
+
+                      <Button
+                        type="default"
                         onClick={() => setEditingId(null)}
-                        className="flex-1 rounded-lg border px-3 py-2 text-xs font-medium"
+                        className="!flex-1 !rounded-lg !px-3 !py-2 !text-xs !font-medium"
                       >
                         {t('common:cancel')}
-                      </button>
+                      </Button>
                     </div>
                   </form>
                 ) : null}

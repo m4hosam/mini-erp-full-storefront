@@ -4,7 +4,7 @@ import { z } from 'zod';
  * Egyptian phone number validation:
  * Backend expects +20 followed by 10 digits (010, 011, 012, 015)
  */
-const phoneRegex = /^\+201[0125][0-9]{8}$/;
+export const phoneRegex = /^\+201[0125][0-9]{8}$/;
 
 /**
  * Login form validation schema
@@ -23,9 +23,9 @@ export const loginSchema = z.object({
 export type LoginSchema = z.infer<typeof loginSchema>;
 
 /**
- * Signup form validation schema
+ * Register form validation schema
  */
-export const signupSchema = z.object({
+export const registerSchema = z.object({
   name: z
     .string()
     .min(2, 'Name must be at least 2 characters'),
@@ -36,9 +36,6 @@ export const signupSchema = z.object({
   password: z
     .string()
     .min(6, 'Password must be at least 6 characters'),
-  confirmPassword: z
-    .string()
-    .min(1, 'Please confirm your password'),
   address: z
     .string()
     .min(5, 'Address is required (at least 5 characters)'),
@@ -48,9 +45,9 @@ export const signupSchema = z.object({
   area: z
     .string()
     .optional(),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
-  path: ["confirmPassword"],
 });
 
-export type SignupSchema = z.infer<typeof signupSchema>;
+export const signupSchema = registerSchema;
+
+export type RegisterSchema = z.infer<typeof registerSchema>;
+export type SignupSchema = RegisterSchema;

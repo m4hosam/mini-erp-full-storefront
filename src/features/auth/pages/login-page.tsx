@@ -1,16 +1,28 @@
-import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Controller, useForm } from 'react-hook-form';
+import { Button, Input } from 'antd';
 import { useLogin } from '@/features/auth/hooks/use-login';
 import { useAuthStore } from '@/features/auth/stores/auth-store';
+import { loginSchema, type LoginSchema } from '@/features/auth/schemas/auth.schema';
 
 export function LoginPage() {
   const { t } = useTranslation(['common', 'auth']);
   const loginMutation = useLogin();
   const { isAuthenticated } = useAuthStore();
 
-  const [phone, setPhone] = useState('');
-  const [password, setPassword] = useState('');
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginSchema>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      phone: '',
+      password: '',
+    },
+  });
 
   if (isAuthenticated) {
     return <Navigate to="/" replace />;
@@ -23,50 +35,60 @@ export function LoginPage() {
         <p className="text-sm text-muted-foreground">{t('auth:login_description')}</p>
       </div>
 
-      <form
-        className="space-y-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          loginMutation.mutate({ phone, password });
-        }}
-      >
+      <form className="space-y-3" onSubmit={handleSubmit((values) => loginMutation.mutate(values))} noValidate>
         <div className="space-y-1">
           <label htmlFor="login-phone" className="text-sm font-medium">
             {t('auth:phone')}
           </label>
-          <input
-            id="login-phone"
-            required
-            type="tel"
-            inputMode="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            autoComplete="tel"
-            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          <Controller
+            name="phone"
+            control={control}
+            render={({ field }) => (
+              <Input
+                {...field}
+                id="login-phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                size="large"
+                status={errors.phone ? 'error' : undefined}
+                className="!h-11 !rounded-xl"
+              />
+            )}
           />
+          {errors.phone ? <p className="text-xs text-destructive">{errors.phone.message}</p> : null}
         </div>
+
         <div className="space-y-1">
           <label htmlFor="login-password" className="text-sm font-medium">
             {t('auth:password')}
           </label>
-          <input
-            id="login-password"
-            required
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
-            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          <Controller
+            name="password"
+            control={control}
+            render={({ field }) => (
+              <Input.Password
+                {...field}
+                id="login-password"
+                autoComplete="current-password"
+                size="large"
+                status={errors.password ? 'error' : undefined}
+                className="!h-11 !rounded-xl"
+              />
+            )}
           />
+          {errors.password ? <p className="text-xs text-destructive">{errors.password.message}</p> : null}
         </div>
 
-        <button
-          type="submit"
-          disabled={loginMutation.isPending}
-          className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-70"
+        <Button
+          htmlType="submit"
+          type="primary"
+          block
+          loading={loginMutation.isPending}
+          className="!h-11 !rounded-xl !text-sm !font-semibold"
         >
           {loginMutation.isPending ? t('auth:logging_in') : t('auth:login_button')}
-        </button>
+        </Button>
       </form>
 
       <p className="text-center text-sm text-muted-foreground">

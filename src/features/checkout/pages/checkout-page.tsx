@@ -1,7 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Controller, useForm, useWatch } from 'react-hook-form';
+import { Button, Input, Select } from 'antd';
 import { useCart } from '@/features/cart/stores/use-cart';
 import { formatCurrency } from '@/lib/utils';
 import { toLocale } from '@/lib/i18n/localize';
@@ -11,6 +14,7 @@ import { useCheckout } from '@/features/checkout/hooks/use-checkout';
 import { useSimpleErrorHandler } from '@/hooks/use-error-handler';
 import { useAuthStore } from '@/features/auth/stores/auth-store';
 import { useAddresses } from '@/features/addresses/hooks/use-addresses';
+import { checkoutSchema, type CheckoutFormSchema } from '@/features/checkout/schemas/checkout.schema';
 
 export function CheckoutPage() {
   const { t, i18n } = useTranslation(['common', 'store']);
@@ -22,17 +26,31 @@ export function CheckoutPage() {
   });
   const showError = useSimpleErrorHandler();
 
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [address, setAddress] = useState('');
-  const [addressDetails, setAddressDetails] = useState('');
-  const [area, setArea] = useState('');
-  const [notes, setNotes] = useState('');
-  const [couponCode, setCouponCode] = useState('');
-  const [selectedAddressId, setSelectedAddressId] = useState<number | ''>('');
-
   const previewMutation = useCheckoutPreview();
   const checkoutMutation = useCheckout();
+
+  const {
+    control,
+    handleSubmit,
+    getValues,
+    trigger,
+    formState: { errors },
+  } = useForm<CheckoutFormSchema>({
+    resolver: zodResolver(checkoutSchema),
+    defaultValues: {
+      name: user?.name ?? '',
+      phone: user?.phone ?? '',
+      selectedAddressId: '',
+      address: '',
+      addressDetails: '',
+      area: '',
+      notes: '',
+      couponCode: '',
+    },
+  });
+
+  const selectedAddressId = useWatch({ control, name: 'selectedAddressId' });
+  const phone = useWatch({ control, name: 'phone' });
 
   const checkoutItems = useMemo(
     () => items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
@@ -41,15 +59,13 @@ export function CheckoutPage() {
 
   const previewTotal = previewMutation.data?.totalAmount;
   const previewDiscount = previewMutation.data?.discount;
+
   const selectedAddress = useMemo(
-    () => savedAddresses.find((entry) => entry.id === selectedAddressId),
+    () => savedAddresses.find((entry) => entry.id === Number(selectedAddressId)),
     [savedAddresses, selectedAddressId]
   );
-  const resolvedAddress = selectedAddress?.address ?? address;
-  const resolvedAddressDetails = selectedAddress?.addressDetails ?? addressDetails;
-  const resolvedArea = selectedAddress?.area ?? area;
-  const resolvedName = name || user?.name || '';
-  const resolvedPhone = phone || user?.phone || '';
+
+  const usingSavedAddress = Boolean(selectedAddressId);
 
   if (items.length === 0) {
     return (
@@ -117,17 +133,18 @@ export function CheckoutPage() {
         <aside className="space-y-4 rounded-3xl border bg-card/60 p-5">
           <form
             className="space-y-3"
-            onSubmit={(event) => {
-              event.preventDefault();
+            onSubmit={handleSubmit((values) => {
+              const addressId = values.selectedAddressId ? Number(values.selectedAddressId) : undefined;
+
               checkoutMutation.mutate(
                 {
-                  name: resolvedName,
-                  phone: resolvedPhone,
-                  addressId: selectedAddressId || undefined,
-                  address: selectedAddressId ? undefined : resolvedAddress,
-                  addressDetails: selectedAddressId ? undefined : resolvedAddressDetails || undefined,
-                  area: selectedAddressId ? undefined : resolvedArea || undefined,
-                  notes: notes || undefined,
+                  name: values.name,
+                  phone: values.phone,
+                  addressId,
+                  address: addressId ? undefined : values.address,
+                  addressDetails: addressId ? undefined : values.addressDetails || undefined,
+                  area: addressId ? undefined : values.area || undefined,
+                  notes: values.notes || undefined,
                   paymentMethod: 'CASH',
                   items: checkoutItems,
                 },
@@ -141,162 +158,228 @@ export function CheckoutPage() {
                   onError: (error) => showError(error),
                 }
               );
-            }}
+            })}
+            noValidate
           >
             <div className="space-y-1">
               <label htmlFor="checkout-name" className="text-sm font-medium">
                 {t('common:name')}
               </label>
-              <input
-                id="checkout-name"
-                required={!user?.name}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={user?.name || t('common:name')}
-                autoComplete="name"
-                className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+              <Controller
+                name="name"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    {...field}
+                    id="checkout-name"
+                    autoComplete="name"
+                    size="large"
+                    status={errors.name ? 'error' : undefined}
+                    className="!h-11 !rounded-xl"
+                  />
+                )}
               />
+              {errors.name ? <p className="text-xs text-destructive">{errors.name.message}</p> : null}
             </div>
+
             <div className="space-y-1">
               <label htmlFor="checkout-phone" className="text-sm font-medium">
                 {t('common:phone')}
               </label>
-              <input
-                id="checkout-phone"
-                required={!user?.phone}
-                type="tel"
-                inputMode="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder={user?.phone || t('common:phone')}
-                autoComplete="tel"
-                className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+              <Controller
+                name="phone"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    {...field}
+                    id="checkout-phone"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    size="large"
+                    status={errors.phone ? 'error' : undefined}
+                    className="!h-11 !rounded-xl"
+                  />
+                )}
               />
+              {errors.phone ? <p className="text-xs text-destructive">{errors.phone.message}</p> : null}
             </div>
+
             {isAuthenticated ? (
               <div className="space-y-1">
                 <label htmlFor="checkout-saved-address" className="text-xs font-medium text-muted-foreground">
                   {t('common:saved_addresses')}
                 </label>
-                <select
-                  id="checkout-saved-address"
-                  value={selectedAddressId ? String(selectedAddressId) : ''}
-                  onChange={(e) => {
-                    const nextValue = e.target.value;
-                    if (!nextValue) {
-                      setSelectedAddressId('');
-                      return;
-                    }
-                    setSelectedAddressId(Number(nextValue));
-                  }}
-                  disabled={isLoadingAddresses}
-                  className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-                >
-                  <option value="">
-                    {isLoadingAddresses ? t('common:loading') : t('common:use_new_address')}
-                  </option>
-                  {savedAddresses.map((savedAddress) => (
-                    <option key={savedAddress.id} value={savedAddress.id}>
-                      {savedAddress.address}
-                    </option>
-                  ))}
-                </select>
+                <Controller
+                  name="selectedAddressId"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      id="checkout-saved-address"
+                      value={field.value || undefined}
+                      onChange={(value: string | undefined) => field.onChange(value || '')}
+                      onBlur={field.onBlur}
+                      options={savedAddresses.map((savedAddress) => ({
+                        label: savedAddress.address,
+                        value: String(savedAddress.id),
+                      }))}
+                      loading={isLoadingAddresses}
+                      allowClear
+                      placeholder={isLoadingAddresses ? t('common:loading') : t('common:use_new_address')}
+                      className="w-full"
+                      size="large"
+                    />
+                  )}
+                />
               </div>
             ) : null}
+
             <div className="space-y-1">
               <label htmlFor="checkout-address" className="text-sm font-medium">
                 {t('common:address')}
               </label>
-              <input
-                id="checkout-address"
-                required={!selectedAddressId}
-                value={resolvedAddress}
-                onChange={(e) => setAddress(e.target.value)}
-                disabled={!!selectedAddressId}
-                placeholder={t('common:address')}
-                autoComplete="street-address"
-                className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+              <Controller
+                name="address"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    {...field}
+                    id="checkout-address"
+                    value={selectedAddress?.address ?? field.value}
+                    disabled={usingSavedAddress}
+                    autoComplete="street-address"
+                    size="large"
+                    status={errors.address ? 'error' : undefined}
+                    className="!h-11 !rounded-xl"
+                  />
+                )}
               />
+              {errors.address ? <p className="text-xs text-destructive">{errors.address.message}</p> : null}
             </div>
+
             <div className="space-y-1">
               <label htmlFor="checkout-address-details" className="text-sm font-medium">
                 {t('common:address_details')}
               </label>
-              <input
-                id="checkout-address-details"
-                value={resolvedAddressDetails}
-                onChange={(e) => setAddressDetails(e.target.value)}
-                disabled={!!selectedAddressId}
-                placeholder={t('common:address_details')}
-                className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+              <Controller
+                name="addressDetails"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    {...field}
+                    id="checkout-address-details"
+                    value={selectedAddress?.addressDetails ?? field.value}
+                    disabled={usingSavedAddress}
+                    size="large"
+                    status={errors.addressDetails ? 'error' : undefined}
+                    className="!h-11 !rounded-xl"
+                  />
+                )}
               />
+              {errors.addressDetails ? <p className="text-xs text-destructive">{errors.addressDetails.message}</p> : null}
             </div>
+
             <div className="space-y-1">
               <label htmlFor="checkout-area" className="text-sm font-medium">
                 {t('common:area')}
               </label>
-              <input
-                id="checkout-area"
-                value={resolvedArea}
-                onChange={(e) => setArea(e.target.value)}
-                disabled={!!selectedAddressId}
-                placeholder={t('common:area')}
-                className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+              <Controller
+                name="area"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    {...field}
+                    id="checkout-area"
+                    value={selectedAddress?.area ?? field.value}
+                    disabled={usingSavedAddress}
+                    size="large"
+                    status={errors.area ? 'error' : undefined}
+                    className="!h-11 !rounded-xl"
+                  />
+                )}
               />
+              {errors.area ? <p className="text-xs text-destructive">{errors.area.message}</p> : null}
             </div>
+
             <div className="space-y-1">
               <label htmlFor="checkout-notes" className="text-sm font-medium">
                 {t('common:notes')}
               </label>
-              <textarea
-                id="checkout-notes"
-                rows={3}
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder={t('common:notes')}
-                className="w-full rounded-xl border bg-background p-3 text-sm"
+              <Controller
+                name="notes"
+                control={control}
+                render={({ field }) => (
+                  <Input.TextArea
+                    {...field}
+                    id="checkout-notes"
+                    rows={3}
+                    status={errors.notes ? 'error' : undefined}
+                    className="!rounded-xl"
+                  />
+                )}
               />
+              {errors.notes ? <p className="text-xs text-destructive">{errors.notes.message}</p> : null}
             </div>
+
             <div className="space-y-1">
               <label htmlFor="checkout-coupon" className="text-sm font-medium">
                 {t('common:coupon_code')}
               </label>
-              <input
-                id="checkout-coupon"
-                value={couponCode}
-                onChange={(e) => setCouponCode(e.target.value)}
-                placeholder={t('common:coupon_code')}
-                className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+              <Controller
+                name="couponCode"
+                control={control}
+                render={({ field }) => (
+                  <Input
+                    {...field}
+                    id="checkout-coupon"
+                    size="large"
+                    status={errors.couponCode ? 'error' : undefined}
+                    className="!h-11 !rounded-xl"
+                  />
+                )}
               />
+              {errors.couponCode ? <p className="text-xs text-destructive">{errors.couponCode.message}</p> : null}
             </div>
 
-            <button
-              type="button"
-              onClick={() =>
+            <Button
+              type="default"
+              block
+              loading={previewMutation.isPending}
+              onClick={async () => {
+                const isPhoneValid = await trigger('phone');
+
+                if (!isPhoneValid) {
+                  return;
+                }
+
+                const values = getValues();
+
                 previewMutation.mutate(
                   {
-                    phone: resolvedPhone,
-                    couponCode: couponCode || undefined,
+                    phone: values.phone,
+                    couponCode: values.couponCode || undefined,
                     items: checkoutItems,
                   },
                   {
                     onError: (error) => showError(error),
                   }
-                )
-              }
-              disabled={!resolvedPhone || previewMutation.isPending}
-              className="inline-flex h-11 w-full items-center justify-center rounded-xl border text-sm font-medium"
+                );
+              }}
+              disabled={!phone || previewMutation.isPending}
+              className="!h-11 !rounded-xl !text-sm !font-medium"
             >
               {previewMutation.isPending ? t('common:loading') : t('common:preview_order')}
-            </button>
+            </Button>
 
-            <button
-              type="submit"
-              disabled={checkoutMutation.isPending}
-              className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-70"
+            <Button
+              htmlType="submit"
+              type="primary"
+              block
+              loading={checkoutMutation.isPending}
+              className="!h-11 !rounded-xl !text-sm !font-semibold"
             >
               {checkoutMutation.isPending ? t('common:loading') : t('common:place_order')}
-            </button>
+            </Button>
           </form>
 
           <div className="space-y-2 rounded-2xl border bg-background/70 p-4 text-sm">

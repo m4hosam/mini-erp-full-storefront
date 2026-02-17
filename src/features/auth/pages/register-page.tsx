@@ -1,20 +1,32 @@
-import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Controller, useForm } from 'react-hook-form';
+import { Button, Input } from 'antd';
 import { useRegister } from '@/features/auth/hooks/use-register';
 import { useAuthStore } from '@/features/auth/stores/auth-store';
+import { registerSchema, type RegisterSchema } from '@/features/auth/schemas/auth.schema';
 
 export function RegisterPage() {
   const { t } = useTranslation(['common', 'auth']);
   const registerMutation = useRegister();
   const { isAuthenticated } = useAuthStore();
 
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [password, setPassword] = useState('');
-  const [address, setAddress] = useState('');
-  const [addressDetails, setAddressDetails] = useState('');
-  const [area, setArea] = useState('');
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RegisterSchema>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
+      name: '',
+      phone: '',
+      password: '',
+      address: '',
+      addressDetails: '',
+      area: '',
+    },
+  });
 
   if (isAuthenticated) {
     return <Navigate to="/" replace />;
@@ -29,103 +41,150 @@ export function RegisterPage() {
 
       <form
         className="space-y-3"
-        onSubmit={(e) => {
-          e.preventDefault();
+        onSubmit={handleSubmit((values) =>
           registerMutation.mutate({
-            name,
-            phone,
-            password,
-            address,
-            addressDetails: addressDetails || undefined,
-            area: area || undefined,
-          });
-        }}
+            ...values,
+            addressDetails: values.addressDetails || undefined,
+            area: values.area || undefined,
+          })
+        )}
+        noValidate
       >
         <div className="space-y-1">
           <label htmlFor="register-name" className="text-sm font-medium">
             {t('auth:name')}
           </label>
-          <input
-            id="register-name"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            autoComplete="name"
-            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          <Controller
+            name="name"
+            control={control}
+            render={({ field }) => (
+              <Input
+                {...field}
+                id="register-name"
+                autoComplete="name"
+                size="large"
+                status={errors.name ? 'error' : undefined}
+                className="!h-11 !rounded-xl"
+              />
+            )}
           />
+          {errors.name ? <p className="text-xs text-destructive">{errors.name.message}</p> : null}
         </div>
+
         <div className="space-y-1">
           <label htmlFor="register-phone" className="text-sm font-medium">
             {t('auth:phone')}
           </label>
-          <input
-            id="register-phone"
-            required
-            type="tel"
-            inputMode="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            autoComplete="tel"
-            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          <Controller
+            name="phone"
+            control={control}
+            render={({ field }) => (
+              <Input
+                {...field}
+                id="register-phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                size="large"
+                status={errors.phone ? 'error' : undefined}
+                className="!h-11 !rounded-xl"
+              />
+            )}
           />
+          {errors.phone ? <p className="text-xs text-destructive">{errors.phone.message}</p> : null}
         </div>
+
         <div className="space-y-1">
           <label htmlFor="register-password" className="text-sm font-medium">
             {t('auth:password')}
           </label>
-          <input
-            id="register-password"
-            required
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="new-password"
-            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          <Controller
+            name="password"
+            control={control}
+            render={({ field }) => (
+              <Input.Password
+                {...field}
+                id="register-password"
+                autoComplete="new-password"
+                size="large"
+                status={errors.password ? 'error' : undefined}
+                className="!h-11 !rounded-xl"
+              />
+            )}
           />
+          {errors.password ? <p className="text-xs text-destructive">{errors.password.message}</p> : null}
         </div>
+
         <div className="space-y-1">
           <label htmlFor="register-address" className="text-sm font-medium">
             {t('auth:address')}
           </label>
-          <input
-            id="register-address"
-            required
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            autoComplete="street-address"
-            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          <Controller
+            name="address"
+            control={control}
+            render={({ field }) => (
+              <Input
+                {...field}
+                id="register-address"
+                autoComplete="street-address"
+                size="large"
+                status={errors.address ? 'error' : undefined}
+                className="!h-11 !rounded-xl"
+              />
+            )}
           />
+          {errors.address ? <p className="text-xs text-destructive">{errors.address.message}</p> : null}
         </div>
+
         <div className="space-y-1">
           <label htmlFor="register-address-details" className="text-sm font-medium">
             {t('auth:address_details')}
           </label>
-          <input
-            id="register-address-details"
-            value={addressDetails}
-            onChange={(e) => setAddressDetails(e.target.value)}
-            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          <Controller
+            name="addressDetails"
+            control={control}
+            render={({ field }) => (
+              <Input
+                {...field}
+                id="register-address-details"
+                size="large"
+                status={errors.addressDetails ? 'error' : undefined}
+                className="!h-11 !rounded-xl"
+              />
+            )}
           />
+          {errors.addressDetails ? <p className="text-xs text-destructive">{errors.addressDetails.message}</p> : null}
         </div>
+
         <div className="space-y-1">
           <label htmlFor="register-area" className="text-sm font-medium">
             {t('auth:area')}
           </label>
-          <input
-            id="register-area"
-            value={area}
-            onChange={(e) => setArea(e.target.value)}
-            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          <Controller
+            name="area"
+            control={control}
+            render={({ field }) => (
+              <Input
+                {...field}
+                id="register-area"
+                size="large"
+                status={errors.area ? 'error' : undefined}
+                className="!h-11 !rounded-xl"
+              />
+            )}
           />
+          {errors.area ? <p className="text-xs text-destructive">{errors.area.message}</p> : null}
         </div>
 
-        <button
-          type="submit"
-          disabled={registerMutation.isPending}
-          className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-70"
+        <Button
+          htmlType="submit"
+          type="primary"
+          block
+          loading={registerMutation.isPending}
+          className="!h-11 !rounded-xl !text-sm !font-semibold"
         >
           {registerMutation.isPending ? t('common:loading') : t('auth:register_button')}
-        </button>
+        </Button>
       </form>
 
       <p className="text-center text-sm text-muted-foreground">

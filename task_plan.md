@@ -4,7 +4,7 @@
 Build a production-grade, bilingual (English/Arabic), responsive e-commerce storefront with polished UI/UX, dark/light theming, and end-to-end integration with `STORE_API_GUIDE.md` APIs.
 
 ## Current Phase
-Phase 8
+Phase 9
 
 ## Phases
 
@@ -70,6 +70,14 @@ Phase 8
 - [ ] Full production build in this environment (blocked by missing optional Rollup binary + restricted network for package install)
 - **Status:** in_progress
 
+### Phase 9: Forms Migration to Ant Design + RHF + Zod
+- [x] Audit all existing forms and field types used in storefront/account flows
+- [x] Integrate Ant Design globally (dependency, provider/theme compatibility)
+- [x] Wire React Hook Form + Zod validation for each form surface
+- [x] Replace all form inputs/selects/textareas with Ant Design fields
+- [ ] Run targeted lint and type-check for modified files (lint done; type-check blocked until `antd` can be installed)
+- **Status:** in_progress
+
 ## Key Questions
 1. Should checkout require login by policy or continue supporting guest checkout as documented?
 2. Should we prioritize full order details and address edit UX next, or product discovery enhancements first?
@@ -96,6 +104,8 @@ Phase 8
 | `react-hooks/set-state-in-effect` in checkout autofill implementation | 1 | Replaced effect-based state synchronization with derived values and conditional inputs |
 | `npm i -D @rollup/rollup-linux-x64-gnu` failed (`EAI_AGAIN`) | 1 | Network/DNS to npm registry unavailable in this environment; build blocker remains external |
 | `npm run build` retry after attempted install still fails missing Rollup binary | 2 | Confirms unresolved external dependency problem in current environment |
+| `npm i antd` failed (`EAI_AGAIN`) | 1 | Network/DNS to npm registry unavailable; dependency added to `package.json` but not installable in this environment |
+| `npx tsc -b` fails with `Cannot find module 'antd'` | 1 | Expected until `antd` is installed; targeted lint for modified files passes |
 
 ## Notes
 - Source of truth for API contracts: `STORE_API_GUIDE.md`.

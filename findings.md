@@ -30,6 +30,13 @@
 - Catalog filtering was issuing API calls on every keystroke; debounced URL param updates reduce request pressure and improve perceived performance.
 - Router fallbacks (403/404) were still hardcoded and embedded in router config; extracting localized page components improves consistency and removes special lint exception.
 - Auth hooks had hardcoded English success/error toasts; moving them to i18n + centralized error handler keeps behavior consistent across locales.
+- Current forms in login/register/track/checkout/addresses are implemented with local `useState` controlled inputs and native HTML elements.
+- `react-hook-form`, `zod`, and `@hookform/resolvers` are already present in dependencies; `antd` is not currently installed.
+- Existing auth Zod schema (`src/features/auth/schemas/auth.schema.ts`) is present but not wired into UI pages.
+- Checkout and addresses pages include multiple form surfaces (main checkout form, create address form, inline edit form) that all need migration for consistency.
+- App provider stack currently includes i18n/query/theme/sonner; Ant Design should be introduced via `ConfigProvider` there to keep RTL and theme behavior centralized.
+- Native fields have now been replaced with Ant Design components in login/register/track/checkout/addresses and catalog filters.
+- Validation is now wired through `react-hook-form` + Zod schemas for auth, track-order, checkout, and addresses forms.
 
 ## Technical Decisions
 | Decision | Rationale |
@@ -45,6 +52,7 @@
 | Memoize `ProductCard` and add async image decoding | Minor rendering and image decode improvements on dense catalog grids |
 | Prefetch product details on product-card hover/focus | Makes product-page navigation feel faster with low implementation risk |
 | Standardize phone inputs with `type=\"tel\"` and `inputMode=\"tel\"` | Improves mobile keyboard behavior and form UX for common phone-based flows |
+| Migrate all form fields to Ant Design components while using React Hook Form + Zod for validation | Meets user requirement and standardizes form UX/validation behavior across storefront/account flows |
 
 ## Issues Encountered
 | Issue | Resolution |
@@ -52,6 +60,8 @@
 | `npm run build` fails in this environment due missing optional Rollup binary (`@rollup/rollup-linux-x64-gnu`) | Logged as environment/dependency issue; validated correctness with `npx tsc -b` and targeted lint |
 | Full-project lint includes substantial pre-existing `no-explicit-any` violations outside new storefront scope | Scoped lint validation to updated/new storefront files |
 | Attempt to install missing Rollup binary failed with `EAI_AGAIN` | External network/DNS limitation in this environment; cannot self-resolve without connectivity |
+| Attempt to install `antd` failed with `EAI_AGAIN` | External network/DNS limitation; dependency referenced in code and `package.json` but not installed locally |
+| Type-check now fails on unresolved `antd` imports | Expected until `antd` is installed in this environment |
 
 ## Resources
 - `STORE_API_GUIDE.md`

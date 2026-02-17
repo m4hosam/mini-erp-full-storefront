@@ -161,6 +161,38 @@
   - `findings.md`
   - `progress.md`
 
+### Phase 9: Forms Migration (Ant Design + RHF + Zod)
+- **Status:** in_progress
+- Actions taken:
+  - Reviewed all active storefront/account forms and mapped required migration targets.
+  - Confirmed RHF/Zod dependencies are already available and identified Ant Design as missing.
+  - Located existing but unused auth Zod schema to reuse/align during migration.
+  - Planned global Ant Design provider integration in app provider stack for centralized RTL/theme support.
+  - Added Ant Design provider integration (`ConfigProvider`) with locale direction and theme support.
+  - Migrated login/register/track/checkout/address forms to React Hook Form + Zod and Ant Design field components.
+  - Migrated catalog filter fields to Ant Design components to keep field UI consistent.
+  - Replaced remaining native `input/select/textarea` usage with Ant Design components.
+  - Ran targeted lint on all modified files and validated no lint errors.
+  - Attempted `npm i antd` and re-ran type-check; both blocked by DNS/network dependency install failure.
+- Files created/modified:
+  - `src/app/providers/antd-provider.tsx`
+  - `src/app/providers/app-provider.tsx`
+  - `src/main.tsx`
+  - `src/features/auth/schemas/auth.schema.ts`
+  - `src/features/store/schemas/track-order.schema.ts`
+  - `src/features/checkout/schemas/checkout.schema.ts`
+  - `src/features/addresses/schemas/address.schema.ts`
+  - `src/features/auth/pages/login-page.tsx`
+  - `src/features/auth/pages/register-page.tsx`
+  - `src/features/store/pages/track-order-page.tsx`
+  - `src/features/checkout/pages/checkout-page.tsx`
+  - `src/features/addresses/pages/my-addresses-page.tsx`
+  - `src/features/store/pages/catalog-page.tsx`
+  - `package.json`
+  - `task_plan.md`
+  - `findings.md`
+  - `progress.md`
+
 ## Test Results
 | Test | Input | Expected | Actual | Status |
 |------|-------|----------|--------|--------|
@@ -179,6 +211,9 @@
 | Build blocker remediation | `npm i -D @rollup/rollup-linux-x64-gnu` | Missing binary installed | Failed with DNS/network error (`EAI_AGAIN`) | BLOCKED |
 | Full build | `npm run build` | Production build succeeds | Failed: missing optional Rollup package in environment | BLOCKED |
 | Full lint | `npx eslint src --max-warnings=0` | Entire project lint-clean | Fails due pre-existing repo-wide lint debt | KNOWN ISSUE |
+| Dependency install (phase 9) | `npm i antd` | Ant Design installed and lockfile updated | Failed with DNS/network error (`EAI_AGAIN`) | BLOCKED |
+| Targeted lint (phase 9) | `npx eslint src/app/providers/antd-provider.tsx src/app/providers/app-provider.tsx src/main.tsx src/features/auth/schemas/auth.schema.ts src/features/store/schemas/track-order.schema.ts src/features/checkout/schemas/checkout.schema.ts src/features/addresses/schemas/address.schema.ts src/features/auth/pages/login-page.tsx src/features/auth/pages/register-page.tsx src/features/store/pages/track-order-page.tsx src/features/checkout/pages/checkout-page.tsx src/features/addresses/pages/my-addresses-page.tsx src/features/store/pages/catalog-page.tsx` | No lint errors | Passed | PASS |
+| Type check (phase 9) | `npx tsc -b` | No TS errors | Failed due unresolved `antd` imports before dependency installation | BLOCKED |
 
 ## Error Log
 | Timestamp | Error | Attempt | Resolution |
@@ -187,12 +222,14 @@
 | 2026-02-17 | `react-hooks/set-state-in-effect` lint error in checkout page | 1 | Removed effect-driven form autofill; switched to derived values |
 | 2026-02-17 | `npm i -D @rollup/rollup-linux-x64-gnu` failed with `EAI_AGAIN` | 1 | Network/DNS to npm registry unavailable; cannot install package in this environment |
 | 2026-02-17 | `npm run build` retry still fails missing Rollup optional binary | 2 | Confirms blocker is environment dependency/network rather than application TypeScript errors |
+| 2026-02-17 | `npm i antd` failed with `EAI_AGAIN` | 1 | Network/DNS to npm registry unavailable; dependency install blocked in this environment |
+| 2026-02-17 | `npx tsc -b` failed: `Cannot find module 'antd'` | 1 | Expected follow-up blocker until `antd` package can be installed |
 
 ## 5-Question Reboot Check
 | Question | Answer |
 |----------|--------|
-| Where am I? | Phase 8 in progress (major features complete; final verification/build remains externally blocked) |
-| Where am I going? | Complete remaining accessibility/performance polish and run full production build once network/dependency access is available |
+| Where am I? | Phase 9 in progress (forms migrated to Ant Design + RHF + Zod; dependency installation/type-check blocked by network) |
+| Where am I going? | Install `antd` when network is available, then rerun `npx tsc -b` and full verification |
 | What's the goal? | Professional bilingual storefront with dark/light + animation + API integration |
 | What have I learned? | Core storefront can be delivered quickly on current stack; build/lint debt is mostly environment/pre-existing |
 | What have I done? | Implemented major storefront architecture, UI, API layer, and primary commerce flows |

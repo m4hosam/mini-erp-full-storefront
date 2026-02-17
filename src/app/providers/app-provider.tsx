@@ -1,6 +1,7 @@
 import { ThemeProvider } from "./theme-provider";
 import { QueryProvider } from "./query-provider";
 import { I18nProvider } from "./i18n-provider";
+import { AntdProvider } from "./antd-provider";
 import { Toaster } from "sonner";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 
@@ -20,8 +21,10 @@ export function AppProvider({ children }: AppProviderProps) {
     <I18nProvider>
       <QueryProvider>
         <ThemeProvider defaultTheme="system" storageKey="theme">
-          <AuthInitializer>{children}</AuthInitializer>
-          <Toaster position="bottom-right" richColors closeButton />
+          <AntdProvider>
+            <AuthInitializer>{children}</AuthInitializer>
+            <Toaster position="bottom-right" richColors closeButton />
+          </AntdProvider>
         </ThemeProvider>
       </QueryProvider>
     </I18nProvider>
