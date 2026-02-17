@@ -1,14 +1,17 @@
 import { Navigate, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/features/auth/stores/auth-store';
+import { LoadingState } from '@/components/common/loading-state';
 
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation('common');
   const { isAuthenticated, isLoading } = useAuthStore();
   const location = useLocation();
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="text-sm text-muted-foreground">Loading...</p>
+      <div className="page-enter">
+        <LoadingState label={t('loading')} />
       </div>
     );
   }

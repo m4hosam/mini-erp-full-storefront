@@ -268,3 +268,27 @@
 |------|-------|----------|--------|--------|
 | Targeted lint (phase 10) | `./node_modules/.bin/eslint src/components/common/skeletons.tsx src/features/store/pages/home-page.tsx src/features/store/pages/catalog-page.tsx src/features/store/pages/product-page.tsx src/features/store/components/product-card.tsx src/features/orders/pages/my-orders-page.tsx src/features/orders/pages/order-detail-page.tsx src/features/addresses/pages/my-addresses-page.tsx src/features/checkout/pages/checkout-page.tsx src/features/store/pages/track-order-page.tsx src/features/auth/pages/login-page.tsx src/features/auth/pages/register-page.tsx` | No lint errors in touched scope | Passed (no output, exit code 0) | PASS |
 | Type check (phase 10) | `npx tsc -b` | No TS errors | Passed (no output, exit code 0) | PASS |
+
+### Phase 10: Continuation (Pending-State UX Consistency)
+- **Status:** complete
+- Actions taken:
+  - Added pending-state skeleton components for track-order results and checkout totals summary.
+  - Wired track-order result panel to show skeleton while mutation is pending.
+  - Wired checkout totals panel to show skeleton while preview mutation is pending.
+  - Replaced hardcoded protected-route loading text with localized `LoadingState`.
+  - Updated generic loading-state visual style to align with the new skeleton language.
+- Files created/modified:
+  - `src/components/common/skeletons.tsx`
+  - `src/features/store/pages/track-order-page.tsx`
+  - `src/features/checkout/pages/checkout-page.tsx`
+  - `src/components/auth/protected-route.tsx`
+  - `src/components/common/loading-state.tsx`
+  - `task_plan.md`
+  - `findings.md`
+  - `progress.md`
+
+## Phase 10 Continuation Verification
+| Test | Input | Expected | Actual | Status |
+|------|-------|----------|--------|--------|
+| Targeted lint (phase 10 continuation) | `./node_modules/.bin/eslint src/components/common/skeletons.tsx src/components/common/loading-state.tsx src/components/auth/protected-route.tsx src/features/store/pages/track-order-page.tsx src/features/checkout/pages/checkout-page.tsx` | No lint errors in touched scope | Passed (no output, exit code 0) | PASS |
+| Type check (phase 10 continuation) | `npx tsc -b` | No TS errors | Passed (no output, exit code 0) | PASS |

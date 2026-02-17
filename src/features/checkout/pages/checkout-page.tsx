@@ -15,6 +15,7 @@ import { useSimpleErrorHandler } from '@/hooks/use-error-handler';
 import { useAuthStore } from '@/features/auth/stores/auth-store';
 import { useAddresses } from '@/features/addresses/hooks/use-addresses';
 import { checkoutSchema, type CheckoutFormSchema } from '@/features/checkout/schemas/checkout.schema';
+import { CheckoutSummarySkeleton } from '@/components/common/skeletons';
 
 export function CheckoutPage() {
   const { t, i18n } = useTranslation(['common', 'store']);
@@ -382,20 +383,24 @@ export function CheckoutPage() {
             </Button>
           </form>
 
-          <div className="space-y-2 rounded-2xl border bg-background/70 p-4 text-sm">
-            <div className="flex items-center justify-between">
-              <span className="text-muted-foreground">{t('common:subtotal')}</span>
-              <span className="font-medium">{formatCurrency(subtotal, locale)}</span>
+          {previewMutation.isPending ? (
+            <CheckoutSummarySkeleton />
+          ) : (
+            <div className="space-y-2 rounded-2xl border bg-background/70 p-4 text-sm">
+              <div className="flex items-center justify-between">
+                <span className="text-muted-foreground">{t('common:subtotal')}</span>
+                <span className="font-medium">{formatCurrency(subtotal, locale)}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-muted-foreground">{t('common:discount')}</span>
+                <span className="font-medium">-{formatCurrency(previewDiscount || 0, locale)}</span>
+              </div>
+              <div className="flex items-center justify-between border-t pt-2 text-base font-semibold">
+                <span>{t('common:total')}</span>
+                <span>{formatCurrency(previewTotal ?? subtotal, locale)}</span>
+              </div>
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-muted-foreground">{t('common:discount')}</span>
-              <span className="font-medium">-{formatCurrency(previewDiscount || 0, locale)}</span>
-            </div>
-            <div className="flex items-center justify-between border-t pt-2 text-base font-semibold">
-              <span>{t('common:total')}</span>
-              <span>{formatCurrency(previewTotal ?? subtotal, locale)}</span>
-            </div>
-          </div>
+          )}
         </aside>
       </div>
     </div>

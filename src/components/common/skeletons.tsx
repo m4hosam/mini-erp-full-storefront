@@ -107,3 +107,44 @@ export function OrderDetailSkeleton() {
     </div>
   );
 }
+
+export function TrackOrderResultSkeleton() {
+  return (
+    <div className="space-y-4" role="status" aria-live="polite">
+      <div className="space-y-2">
+        <div className="skeleton h-3 w-24 rounded-full" />
+        <div className="skeleton h-9 w-40 rounded-xl" />
+      </div>
+
+      <div className="skeleton-surface space-y-3 rounded-2xl border p-4">
+        <div className="skeleton h-4 w-3/4 rounded-full" />
+        <div className="skeleton h-4 w-2/3 rounded-full" />
+      </div>
+
+      <div className="space-y-2">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div key={index} className="skeleton h-11 w-full rounded-xl" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function CheckoutSummarySkeleton() {
+  return (
+    <div className="space-y-2 rounded-2xl border bg-background/70 p-4 text-sm" role="status" aria-live="polite">
+      <div className="flex items-center justify-between">
+        <div className="skeleton h-4 w-20 rounded-full" />
+        <div className="skeleton h-4 w-16 rounded-full" />
+      </div>
+      <div className="flex items-center justify-between">
+        <div className="skeleton h-4 w-20 rounded-full" />
+        <div className="skeleton h-4 w-16 rounded-full" />
+      </div>
+      <div className="flex items-center justify-between border-t pt-2">
+        <div className="skeleton h-5 w-14 rounded-full" />
+        <div className="skeleton h-5 w-20 rounded-full" />
+      </div>
+    </div>
+  );
+}

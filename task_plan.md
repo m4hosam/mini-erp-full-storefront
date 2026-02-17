@@ -106,6 +106,7 @@ Phase 10
 | Localize auth hook toasts and use shared error handler | Ensures consistent bilingual feedback and removes ad-hoc error formatting |
 | Replace spinner-only page loading with contextual skeleton layouts | Reduces perceived wait time and prevents layout shift during data fetches |
 | Centralize subtle motion via reusable utility classes (`page-enter`, `hover-lift`) | Keeps animations consistent, tasteful, and easy to maintain across pages |
+| Apply skeletons to mutation-driven pending panels (tracking + checkout summary) | Keeps feedback immediate during async actions, not only initial page fetches |
 
 ## Errors Encountered
 | Error | Attempt | Resolution |

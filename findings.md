@@ -124,3 +124,12 @@
   - `hover-lift` for subtle card/button elevation
   - `skeleton` + `skeleton-surface` with shimmer animation
 - Applied cohesive page-enter motion to checkout, tracking, login, and register pages for consistent navigation feel.
+- Continuation audit (phase 10 follow-up):
+  - Track-order result panel currently jumps directly from empty state to loaded state, with no intermediate skeleton while `trackMutation.isPending`.
+  - `ProtectedRoute` uses a hardcoded loading string and does not reuse the app's polished loading UX patterns.
+  - `LoadingState` component is currently unused after skeleton migration, so reusing it in auth-gate loading avoids dead code and improves consistency.
+- Continuation implementation (pending-state polish):
+  - Added `TrackOrderResultSkeleton` and `CheckoutSummarySkeleton` to cover mutation-pending feedback states.
+  - Track-order page now displays a structured result skeleton while tracking request is pending.
+  - Checkout totals panel now displays a summary skeleton while preview calculation is pending.
+  - Protected route loading now reuses localized `LoadingState` instead of hardcoded text.

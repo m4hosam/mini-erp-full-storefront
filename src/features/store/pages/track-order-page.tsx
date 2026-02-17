@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/layout/page-header';
 import { useTrackOrder } from '@/features/store/hooks/use-track-order';
 import { useSimpleErrorHandler } from '@/hooks/use-error-handler';
 import { trackOrderSchema, type TrackOrderSchema } from '@/features/store/schemas/track-order.schema';
+import { TrackOrderResultSkeleton } from '@/components/common/skeletons';
 
 export function TrackOrderPage() {
   const { t } = useTranslation(['common', 'store']);
@@ -95,7 +96,9 @@ export function TrackOrderPage() {
         </form>
 
         <div className="rounded-3xl border bg-card/30 p-5">
-          {tracked ? (
+          {trackMutation.isPending ? (
+            <TrackOrderResultSkeleton />
+          ) : tracked ? (
             <div className="space-y-4" role="status" aria-live="polite">
               <div className="space-y-1">
                 <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('common:track_status')}</p>
