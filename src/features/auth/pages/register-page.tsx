@@ -41,47 +41,81 @@ export function RegisterPage() {
           });
         }}
       >
-        <input
-          required
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder={t('auth:name')}
-          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-        />
-        <input
-          required
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          placeholder={t('auth:phone')}
-          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-        />
-        <input
-          required
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder={t('auth:password')}
-          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-        />
-        <input
-          required
-          value={address}
-          onChange={(e) => setAddress(e.target.value)}
-          placeholder={t('auth:address')}
-          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-        />
-        <input
-          value={addressDetails}
-          onChange={(e) => setAddressDetails(e.target.value)}
-          placeholder={t('auth:address_details')}
-          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-        />
-        <input
-          value={area}
-          onChange={(e) => setArea(e.target.value)}
-          placeholder={t('auth:area')}
-          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-        />
+        <div className="space-y-1">
+          <label htmlFor="register-name" className="text-sm font-medium">
+            {t('auth:name')}
+          </label>
+          <input
+            id="register-name"
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            autoComplete="name"
+            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="register-phone" className="text-sm font-medium">
+            {t('auth:phone')}
+          </label>
+          <input
+            id="register-phone"
+            required
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            autoComplete="tel"
+            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="register-password" className="text-sm font-medium">
+            {t('auth:password')}
+          </label>
+          <input
+            id="register-password"
+            required
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="new-password"
+            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="register-address" className="text-sm font-medium">
+            {t('auth:address')}
+          </label>
+          <input
+            id="register-address"
+            required
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+            autoComplete="street-address"
+            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="register-address-details" className="text-sm font-medium">
+            {t('auth:address_details')}
+          </label>
+          <input
+            id="register-address-details"
+            value={addressDetails}
+            onChange={(e) => setAddressDetails(e.target.value)}
+            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="register-area" className="text-sm font-medium">
+            {t('auth:area')}
+          </label>
+          <input
+            id="register-area"
+            value={area}
+            onChange={(e) => setArea(e.target.value)}
+            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          />
+        </div>
 
         <button
           type="submit"

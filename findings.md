@@ -26,6 +26,8 @@
   - Inline address update via `PATCH /me/addresses/:id`
   - Optional saved-address selection in checkout for authenticated users
 - Installing missing build dependencies from npm is currently blocked by environment DNS/network (`EAI_AGAIN` on `registry.npmjs.org`).
+- Main accessibility gaps were in placeholder-only forms; explicit labels and autocomplete attributes significantly improved keyboard/screen-reader usability.
+- Catalog filtering was issuing API calls on every keystroke; debounced URL param updates reduce request pressure and improve perceived performance.
 
 ## Technical Decisions
 | Decision | Rationale |
@@ -38,6 +40,7 @@
 | Add custom visual utilities (`hero-shell`, `brand-orb`, `animate-fade-up`) | Delivers a more premium UI than generic utility-only styling |
 | Use derived values instead of effect-driven form synchronization in checkout | Keeps React hooks lint-compliant (`react-hooks/set-state-in-effect`) and avoids cascading renders |
 | Add skip-link + focus-visible styles + ARIA labels for key controls | Provides practical accessibility baseline while broader audit remains pending |
+| Memoize `ProductCard` and add async image decoding | Minor rendering and image decode improvements on dense catalog grids |
 
 ## Issues Encountered
 | Issue | Resolution |

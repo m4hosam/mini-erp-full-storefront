@@ -67,7 +67,7 @@ export function TrackOrderPage() {
 
         <div className="rounded-3xl border bg-card/30 p-5">
           {tracked ? (
-            <div className="space-y-4">
+            <div className="space-y-4" role="status" aria-live="polite">
               <div className="space-y-1">
                 <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('common:track_status')}</p>
                 <p className="text-2xl font-semibold">{tracked.status}</p>

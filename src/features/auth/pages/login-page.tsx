@@ -30,21 +30,33 @@ export function LoginPage() {
           loginMutation.mutate({ phone, password });
         }}
       >
-        <input
-          required
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          placeholder={t('auth:phone')}
-          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-        />
-        <input
-          required
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder={t('auth:password')}
-          className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-        />
+        <div className="space-y-1">
+          <label htmlFor="login-phone" className="text-sm font-medium">
+            {t('auth:phone')}
+          </label>
+          <input
+            id="login-phone"
+            required
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            autoComplete="tel"
+            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="login-password" className="text-sm font-medium">
+            {t('auth:password')}
+          </label>
+          <input
+            id="login-password"
+            required
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+          />
+        </div>
 
         <button
           type="submit"

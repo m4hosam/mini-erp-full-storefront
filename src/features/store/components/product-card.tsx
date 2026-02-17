@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingCart } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -11,7 +12,7 @@ interface ProductCardProps {
   product: StoreProductSummary;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
   const { t, i18n } = useTranslation(['common', 'store']);
   const { addItem } = useCart();
   const locale = toLocale(i18n.language);
@@ -30,6 +31,7 @@ export function ProductCard({ product }: ProductCardProps) {
             alt={productName}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             loading="lazy"
+            decoding="async"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-muted-foreground">{productName}</div>
@@ -58,6 +60,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 unit: product.unit,
               })
             }
+            aria-label={`${t('common:add_to_cart')}: ${productName}`}
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition hover:brightness-105"
           >
             <ShoppingCart className="h-4 w-4" />
@@ -65,6 +68,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </button>
           <Link
             to={`/products/${product.id}`}
+            aria-label={`${t('store:view_product')}: ${productName}`}
             className="inline-flex flex-1 items-center justify-center rounded-xl border px-3 py-2 text-sm font-medium transition hover:bg-muted"
           >
             {t('store:view_product')}
@@ -73,4 +77,4 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
     </article>
   );
-}
+});

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PageHeader } from '@/components/layout/page-header';
@@ -18,12 +18,14 @@ const SORT_OPTIONS = [
 export function CatalogPage() {
   const { t, i18n } = useTranslation(['common', 'store']);
   const [searchParams, setSearchParams] = useSearchParams();
+  const debounceRef = useRef<number | null>(null);
 
   const page = Number(searchParams.get('page') || 1);
   const categoryId = searchParams.get('categoryId');
   const search = searchParams.get('search') || '';
   const sortBy = searchParams.get('sortBy') || 'createdAt';
   const sortOrder = searchParams.get('sortOrder') || 'DESC';
+  const [searchInput, setSearchInput] = useState(search);
 
   const { data: categories } = useStoreCategories();
   const { data, isLoading, isError, refetch } = useStoreProducts({
@@ -55,22 +57,51 @@ export function CatalogPage() {
     setSearchParams(params);
   };
 
+  useEffect(() => {
+    return () => {
+      if (debounceRef.current) {
+        window.clearTimeout(debounceRef.current);
+      }
+    };
+  }, []);
+
   return (
     <div className="space-y-6">
       <PageHeader title={t('store:catalog_title')} description={t('store:catalog_subtitle')} />
 
       <section className="rounded-3xl border bg-card/50 p-4 md:p-5">
         <div className="grid gap-3 md:grid-cols-4">
+          <label htmlFor="catalog-search" className="sr-only">
+            {t('common:search')}
+          </label>
           <input
-            value={search}
-            onChange={(e) => updateParams({ search: e.target.value || undefined })}
+            id="catalog-search"
+            value={searchInput}
+            onChange={(e) => {
+              const nextValue = e.target.value;
+              setSearchInput(nextValue);
+
+              if (debounceRef.current) {
+                window.clearTimeout(debounceRef.current);
+              }
+
+              debounceRef.current = window.setTimeout(() => {
+                updateParams({ search: nextValue || undefined });
+              }, 350);
+            }}
             placeholder={t('common:search_placeholder')}
+            aria-label={t('common:search')}
             className="h-11 rounded-xl border bg-background px-3 text-sm outline-none ring-primary/30 transition focus:ring"
           />
 
+          <label htmlFor="catalog-category" className="sr-only">
+            {t('common:categories')}
+          </label>
           <select
+            id="catalog-category"
             value={categoryId || ''}
             onChange={(e) => updateParams({ categoryId: e.target.value || undefined })}
+            aria-label={t('common:categories')}
             className="h-11 rounded-xl border bg-background px-3 text-sm outline-none ring-primary/30 transition focus:ring"
           >
             <option value="">{t('common:categories')}</option>
@@ -81,12 +112,17 @@ export function CatalogPage() {
             ))}
           </select>
 
+          <label htmlFor="catalog-sort" className="sr-only">
+            {t('common:sort')}
+          </label>
           <select
+            id="catalog-sort"
             value={selectedSort}
             onChange={(e) => {
               const [nextSortBy, nextSortOrder] = e.target.value.split('-');
               updateParams({ sortBy: nextSortBy, sortOrder: nextSortOrder });
             }}
+            aria-label={t('common:sort')}
             className="h-11 rounded-xl border bg-background px-3 text-sm outline-none ring-primary/30 transition focus:ring"
           >
             {SORT_OPTIONS.map((option) => (
@@ -99,11 +135,12 @@ export function CatalogPage() {
           <button
             type="button"
             onClick={() => {
+              setSearchInput('');
               setSearchParams(new URLSearchParams());
             }}
             className="h-11 rounded-xl border px-3 text-sm font-medium transition hover:bg-muted"
           >
-            {t('common:filters')}
+            {t('common:reset_filters')}
           </button>
         </div>
       </section>
@@ -142,7 +179,7 @@ export function CatalogPage() {
 
       {data?.meta ? (
         <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card/30 p-4">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground" aria-live="polite">
             {data.meta.total} {t('common:items')}
           </p>
           <div className="flex items-center gap-2">

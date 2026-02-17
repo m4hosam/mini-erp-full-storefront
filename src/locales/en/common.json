@@ -126,5 +126,8 @@
   "use_new_address": "Use new address",
   "skip_to_content": "Skip to content",
   "open_menu": "Open menu",
-  "close_menu": "Close menu"
+  "close_menu": "Close menu",
+  "reset_filters": "Reset filters",
+  "increase_quantity": "Increase quantity",
+  "decrease_quantity": "Decrease quantity"
 }

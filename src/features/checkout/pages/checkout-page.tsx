@@ -87,6 +87,7 @@ export function CheckoutPage() {
                 <button
                   type="button"
                   onClick={() => updateQuantity(item.productId, Math.max(1, item.quantity - 1))}
+                  aria-label={`${t('common:decrease_quantity')}: ${i18n.language === 'ar' ? item.nameAr || item.nameEn : item.nameEn || item.nameAr}`}
                   className="h-8 w-8 rounded-lg border"
                 >
                   -
@@ -95,6 +96,7 @@ export function CheckoutPage() {
                 <button
                   type="button"
                   onClick={() => updateQuantity(item.productId, item.quantity + 1)}
+                  aria-label={`${t('common:increase_quantity')}: ${i18n.language === 'ar' ? item.nameAr || item.nameEn : item.nameEn || item.nameAr}`}
                   className="h-8 w-8 rounded-lg border"
                 >
                   +
@@ -102,6 +104,7 @@ export function CheckoutPage() {
                 <button
                   type="button"
                   onClick={() => removeItem(item.productId)}
+                  aria-label={`${t('common:delete')}: ${i18n.language === 'ar' ? item.nameAr || item.nameEn : item.nameEn || item.nameAr}`}
                   className="ms-2 rounded-lg border px-2 py-1 text-xs text-muted-foreground"
                 >
                   {t('common:delete')}
@@ -140,24 +143,41 @@ export function CheckoutPage() {
               );
             }}
           >
-            <input
-              required={!user?.name}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={user?.name || t('common:name')}
-              className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-            />
-            <input
-              required={!user?.phone}
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder={user?.phone || t('common:phone')}
-              className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-            />
+            <div className="space-y-1">
+              <label htmlFor="checkout-name" className="text-sm font-medium">
+                {t('common:name')}
+              </label>
+              <input
+                id="checkout-name"
+                required={!user?.name}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={user?.name || t('common:name')}
+                autoComplete="name"
+                className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+              />
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="checkout-phone" className="text-sm font-medium">
+                {t('common:phone')}
+              </label>
+              <input
+                id="checkout-phone"
+                required={!user?.phone}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder={user?.phone || t('common:phone')}
+                autoComplete="tel"
+                className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+              />
+            </div>
             {isAuthenticated ? (
               <div className="space-y-1">
-                <p className="text-xs font-medium text-muted-foreground">{t('common:saved_addresses')}</p>
+                <label htmlFor="checkout-saved-address" className="text-xs font-medium text-muted-foreground">
+                  {t('common:saved_addresses')}
+                </label>
                 <select
+                  id="checkout-saved-address"
                   value={selectedAddressId ? String(selectedAddressId) : ''}
                   onChange={(e) => {
                     const nextValue = e.target.value;
@@ -181,41 +201,72 @@ export function CheckoutPage() {
                 </select>
               </div>
             ) : null}
-            <input
-              required={!selectedAddressId}
-              value={resolvedAddress}
-              onChange={(e) => setAddress(e.target.value)}
-              disabled={!!selectedAddressId}
-              placeholder={t('common:address')}
-              className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-            />
-            <input
-              value={resolvedAddressDetails}
-              onChange={(e) => setAddressDetails(e.target.value)}
-              disabled={!!selectedAddressId}
-              placeholder={t('common:address_details')}
-              className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-            />
-            <input
-              value={resolvedArea}
-              onChange={(e) => setArea(e.target.value)}
-              disabled={!!selectedAddressId}
-              placeholder={t('common:area')}
-              className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-            />
-            <textarea
-              rows={3}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder={t('common:notes')}
-              className="w-full rounded-xl border bg-background p-3 text-sm"
-            />
-            <input
-              value={couponCode}
-              onChange={(e) => setCouponCode(e.target.value)}
-              placeholder={t('common:coupon_code')}
-              className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
-            />
+            <div className="space-y-1">
+              <label htmlFor="checkout-address" className="text-sm font-medium">
+                {t('common:address')}
+              </label>
+              <input
+                id="checkout-address"
+                required={!selectedAddressId}
+                value={resolvedAddress}
+                onChange={(e) => setAddress(e.target.value)}
+                disabled={!!selectedAddressId}
+                placeholder={t('common:address')}
+                autoComplete="street-address"
+                className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+              />
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="checkout-address-details" className="text-sm font-medium">
+                {t('common:address_details')}
+              </label>
+              <input
+                id="checkout-address-details"
+                value={resolvedAddressDetails}
+                onChange={(e) => setAddressDetails(e.target.value)}
+                disabled={!!selectedAddressId}
+                placeholder={t('common:address_details')}
+                className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+              />
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="checkout-area" className="text-sm font-medium">
+                {t('common:area')}
+              </label>
+              <input
+                id="checkout-area"
+                value={resolvedArea}
+                onChange={(e) => setArea(e.target.value)}
+                disabled={!!selectedAddressId}
+                placeholder={t('common:area')}
+                className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+              />
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="checkout-notes" className="text-sm font-medium">
+                {t('common:notes')}
+              </label>
+              <textarea
+                id="checkout-notes"
+                rows={3}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder={t('common:notes')}
+                className="w-full rounded-xl border bg-background p-3 text-sm"
+              />
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="checkout-coupon" className="text-sm font-medium">
+                {t('common:coupon_code')}
+              </label>
+              <input
+                id="checkout-coupon"
+                value={couponCode}
+                onChange={(e) => setCouponCode(e.target.value)}
+                placeholder={t('common:coupon_code')}
+                className="h-11 w-full rounded-xl border bg-background px-3 text-sm"
+              />
+            </div>
 
             <button
               type="button"

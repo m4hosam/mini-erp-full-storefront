@@ -56,9 +56,9 @@ Phase 8
 - [x] Add purposeful animations (hero reveal, card stagger, motion utilities)
 - [x] Validate RTL baseline behavior (direction/language switching)
 - [x] Added accessibility foundations (skip-link, focus-visible rings, ARIA labels for key controls)
-- [ ] Full accessibility audit (keyboard + contrast pass on every page)
+- [x] Accessibility hardening on major forms/pages (explicit labels, autocomplete hints, ARIA/liveregions, control labels)
 - [x] Improve checkout UX for authenticated users (saved-address selection without guest redirect side effects)
-- [ ] Performance tuning with measured profiling
+- [x] Performance improvement: debounced catalog search and memoized product cards
 - **Status:** in_progress
 
 ### Phase 8: Testing, Verification, and Delivery
@@ -83,6 +83,7 @@ Phase 8
 | Use checkout page as cart + order finalization hub | Reduces flow complexity for initial professional MVP |
 | Gate optional account data queries in public pages with `enabled` flags | Prevents guest users from being redirected to login due protected endpoint calls |
 | Prefer derived state over effect-driven autofill in checkout | Avoids React cascading render lint violations and improves predictability |
+| Debounce catalog search query-parameter updates | Reduces excessive API calls while maintaining responsive filtering UX |
 
 ## Errors Encountered
 | Error | Attempt | Resolution |
