@@ -1,0 +1,16 @@
+{
+  "catalog_title": "كل المنتجات",
+  "catalog_subtitle": "تصفح الفئات وقارن المنتجات وأضف ما تحتاجه.",
+  "product_details": "تفاصيل المنتج",
+  "track_title": "تتبع طلبك",
+  "track_subtitle": "أدخل رقم الطلب ورقم الهاتف لمعرفة الحالة الحالية.",
+  "order_history_title": "سجل الطلبات",
+  "order_history_subtitle": "راجع طلباتك السابقة والحالية.",
+  "addresses_title": "العناوين المحفوظة",
+  "addresses_subtitle": "إدارة عناوين التوصيل لتسريع عملية الدفع.",
+  "payment_method": "طريقة الدفع",
+  "cash": "نقداً",
+  "submit_track": "تتبع الآن",
+  "view_product": "عرض المنتج",
+  "shop_by_category": "تسوق حسب الفئة"
+}

@@ -1,0 +1,110 @@
+{
+  "storefront_name": "متجر فريش فلو",
+  "search": "بحث",
+  "search_placeholder": "ابحث عن المنتجات...",
+  "language": "اللغة",
+  "english": "الإنجليزية",
+  "arabic": "العربية",
+  "theme": "المظهر",
+  "theme_light": "فاتح",
+  "theme_dark": "داكن",
+  "theme_system": "تلقائي",
+  "home": "الرئيسية",
+  "shop": "المتجر",
+  "track_order": "تتبع الطلب",
+  "checkout": "الدفع",
+  "my_orders": "طلباتي",
+  "my_addresses": "عناويني",
+  "login": "تسجيل الدخول",
+  "register": "إنشاء حساب",
+  "logout": "تسجيل الخروج",
+  "account": "الحساب",
+  "add_to_cart": "أضف للسلة",
+  "view_details": "عرض التفاصيل",
+  "currency": "جنيه",
+  "in_stock": "متوفر",
+  "low_stock": "كمية منخفضة",
+  "out_of_stock": "غير متوفر",
+  "items": "عناصر",
+  "item": "عنصر",
+  "empty": "لا توجد بيانات",
+  "loading": "جاري التحميل...",
+  "try_again": "حاول مرة أخرى",
+  "view_all": "عرض الكل",
+  "hero_title": "منتجات طازجة وتجربة تسوق موثوقة",
+  "hero_subtitle": "اكتشف منتجات عالية الجودة مع تجربة تسوق سريعة وسهلة.",
+  "hero_cta_shop": "ابدأ التسوق",
+  "hero_cta_track": "تتبع طلب",
+  "featured_products": "منتجات مميزة",
+  "categories": "الفئات",
+  "filters": "الفلاتر",
+  "sort": "الترتيب",
+  "sort_newest": "الأحدث",
+  "sort_price_low": "السعر: من الأقل للأعلى",
+  "sort_price_high": "السعر: من الأعلى للأقل",
+  "quantity": "الكمية",
+  "subtotal": "الإجمالي الفرعي",
+  "discount": "الخصم",
+  "total": "الإجمالي",
+  "place_order": "تأكيد الطلب",
+  "preview_order": "معاينة الطلب",
+  "cart_empty_title": "السلة فارغة",
+  "cart_empty_desc": "أضف منتجات للمتابعة إلى الدفع.",
+  "continue_shopping": "متابعة التسوق",
+  "checkout_success": "تم إنشاء الطلب بنجاح",
+  "order_number": "رقم الطلب",
+  "phone": "رقم الهاتف",
+  "name": "الاسم",
+  "address": "العنوان",
+  "address_details": "تفاصيل العنوان",
+  "area": "المنطقة",
+  "notes": "ملاحظات",
+  "coupon_code": "كود الخصم",
+  "track_status": "حالة الطلب",
+  "created_at": "تاريخ الإنشاء",
+  "status": "الحالة",
+  "actions": "الإجراءات",
+  "set_default": "تعيين افتراضي",
+  "delete": "حذف",
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "required": "مطلوب",
+  "errors": {
+    "generic": {
+      "title": "حدث خطأ",
+      "message": "يرجى المحاولة مرة أخرى بعد قليل."
+    },
+    "NETWORK_ERROR": {
+      "title": "خطأ في الشبكة",
+      "message": "يرجى التحقق من اتصال الإنترنت."
+    },
+    "UNKNOWN_ERROR": {
+      "title": "خطأ غير متوقع",
+      "message": "حدث خطأ غير متوقع."
+    },
+    "INVALID_CREDENTIALS": {
+      "title": "بيانات غير صحيحة",
+      "message": "رقم الهاتف أو كلمة المرور غير صحيحة."
+    },
+    "VALIDATION_ERROR": {
+      "title": "خطأ في التحقق",
+      "message": "يرجى مراجعة البيانات وإعادة المحاولة."
+    },
+    "FORBIDDEN": {
+      "title": "غير مسموح",
+      "message": "ليس لديك صلاحية لتنفيذ هذا الإجراء."
+    },
+    "NOT_FOUND": {
+      "title": "غير موجود",
+      "message": "المورد المطلوب غير موجود."
+    },
+    "CONFLICT_ERROR": {
+      "title": "تعارض",
+      "message": "هذا الإجراء يتعارض مع البيانات الحالية."
+    },
+    "INTERNAL_SERVER_ERROR": {
+      "title": "خطأ في الخادم",
+      "message": "حدث خطأ في الخادم. يرجى المحاولة لاحقاً."
+    }
+  }
+}

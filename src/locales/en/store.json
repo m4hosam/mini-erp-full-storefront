@@ -1,0 +1,16 @@
+{
+  "catalog_title": "All products",
+  "catalog_subtitle": "Browse categories, compare products, and add what you need.",
+  "product_details": "Product details",
+  "track_title": "Track your order",
+  "track_subtitle": "Enter order number and phone number to check real-time status.",
+  "order_history_title": "Order history",
+  "order_history_subtitle": "Review your previous and active orders.",
+  "addresses_title": "Saved addresses",
+  "addresses_subtitle": "Manage delivery addresses for faster checkout.",
+  "payment_method": "Payment method",
+  "cash": "Cash",
+  "submit_track": "Track now",
+  "view_product": "View product",
+  "shop_by_category": "Shop by category"
+}
