@@ -82,7 +82,7 @@ export function CheckoutPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="page-enter space-y-6">
       <div className="space-y-1">
         <h1 className="text-3xl font-semibold">{t('common:checkout')}</h1>
         <p className="text-sm text-muted-foreground">{t('common:checkout_description')}</p>
@@ -91,7 +91,7 @@ export function CheckoutPage() {
       <div className="grid gap-6 xl:grid-cols-[1.2fr_420px]">
         <section className="space-y-4 rounded-3xl border bg-card/60 p-5">
           {items.map((item) => (
-            <article key={item.productId} className="flex items-center gap-3 rounded-2xl border bg-background/70 p-3">
+            <article key={item.productId} className="hover-lift flex items-center gap-3 rounded-2xl border bg-background/70 p-3">
               <div className="h-16 w-16 overflow-hidden rounded-xl bg-muted/40">
                 {item.imageUrl ? <img src={item.imageUrl} alt={item.nameEn} className="h-full w-full object-cover" /> : null}
               </div>

@@ -2,10 +2,10 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/page-header';
 import { useMyOrders } from '@/features/orders/hooks/use-my-orders';
-import { LoadingState } from '@/components/common/loading-state';
 import { EmptyState } from '@/components/common/empty-state';
 import { formatCurrency } from '@/lib/utils';
 import { toLocale } from '@/lib/i18n/localize';
+import { ListSkeleton } from '@/components/common/skeletons';
 
 export function MyOrdersPage() {
   const { t, i18n } = useTranslation(['common', 'store']);
@@ -13,13 +13,13 @@ export function MyOrdersPage() {
   const locale = toLocale(i18n.language);
 
   if (isLoading) {
-    return <LoadingState label={t('common:loading')} />;
+    return <ListSkeleton rows={6} />;
   }
 
   const orders = data?.items || [];
 
   return (
-    <div className="space-y-6">
+    <div className="page-enter space-y-6">
       <PageHeader title={t('store:order_history_title')} description={t('store:order_history_subtitle')} />
 
       {orders.length === 0 ? (
@@ -27,7 +27,7 @@ export function MyOrdersPage() {
       ) : (
         <div className="space-y-3">
           {orders.map((order) => (
-            <article key={order.orderNumber} className="rounded-2xl border bg-card/50 p-4">
+            <article key={order.orderNumber} className="hover-lift rounded-2xl border bg-card/50 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-semibold">{order.orderNumber}</p>
                 <p className="text-sm text-muted-foreground">{order.status}</p>

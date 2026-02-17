@@ -12,10 +12,10 @@ import {
   useUpdateAddress,
   useSetDefaultAddress,
 } from '@/features/addresses/hooks/use-addresses';
-import { LoadingState } from '@/components/common/loading-state';
 import { EmptyState } from '@/components/common/empty-state';
 import { useSimpleErrorHandler } from '@/hooks/use-error-handler';
 import { addressSchema, type AddressFormSchema } from '@/features/addresses/schemas/address.schema';
+import { ListSkeleton } from '@/components/common/skeletons';
 
 export function MyAddressesPage() {
   const { t } = useTranslation(['common', 'store']);
@@ -57,13 +57,13 @@ export function MyAddressesPage() {
   });
 
   if (isLoading) {
-    return <LoadingState label={t('common:loading')} />;
+    return <ListSkeleton rows={5} />;
   }
 
   const addresses = data || [];
 
   return (
-    <div className="space-y-6">
+    <div className="page-enter space-y-6">
       <PageHeader title={t('store:addresses_title')} description={t('store:addresses_subtitle')} />
 
       <section className="rounded-2xl border bg-card/60 p-4">
@@ -154,7 +154,7 @@ export function MyAddressesPage() {
       ) : (
         <div className="space-y-3">
           {addresses.map((item) => (
-            <article key={item.id} className="rounded-2xl border bg-card/50 p-4">
+            <article key={item.id} className="hover-lift rounded-2xl border bg-card/50 p-4">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>

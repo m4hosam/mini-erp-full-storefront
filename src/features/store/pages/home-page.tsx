@@ -5,7 +5,7 @@ import { useStoreCategories } from '@/features/store/hooks/use-store-categories'
 import { useStoreProducts } from '@/features/store/hooks/use-store-products';
 import { ProductCard } from '@/features/store/components/product-card';
 import { localizeText } from '@/lib/i18n/localize';
-import { LoadingState } from '@/components/common/loading-state';
+import { ProductGridSkeleton } from '@/components/common/skeletons';
 
 export function HomePage() {
   const { t, i18n } = useTranslation(['common', 'store']);
@@ -18,7 +18,7 @@ export function HomePage() {
   });
 
   return (
-    <div className="space-y-10">
+    <div className="page-enter space-y-10">
       <section className="hero-shell animate-fade-up rounded-[2rem] border p-8 md:p-12">
         <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
           <div className="space-y-6">
@@ -30,14 +30,14 @@ export function HomePage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/shop"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition hover:brightness-110"
+                className="hover-lift inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition hover:brightness-110"
               >
                 {t('common:hero_cta_shop')}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/track-order"
-                className="inline-flex items-center gap-2 rounded-xl border bg-background/50 px-5 py-3 text-sm font-semibold transition hover:bg-muted"
+                className="hover-lift inline-flex items-center gap-2 rounded-xl border bg-background/50 px-5 py-3 text-sm font-semibold transition hover:bg-muted"
               >
                 {t('common:hero_cta_track')}
               </Link>
@@ -49,15 +49,17 @@ export function HomePage() {
             <div className="relative space-y-4">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('store:shop_by_category')}</p>
               <div className="grid gap-3">
-                {(categories || []).slice(0, 4).map((category) => (
-                  <Link
-                    key={category.id}
-                    to={`/shop?categoryId=${category.id}`}
-                    className="rounded-xl border bg-background/70 px-4 py-3 text-sm font-medium transition hover:border-primary/40 hover:bg-muted"
-                  >
-                    {localizeText(category.nameEn, category.nameAr, i18n.language)}
-                  </Link>
-                ))}
+                {loadingCategories
+                  ? Array.from({ length: 4 }).map((_, index) => <div key={index} className="skeleton h-[46px] rounded-xl" />)
+                  : (categories || []).slice(0, 4).map((category) => (
+                      <Link
+                        key={category.id}
+                        to={`/shop?categoryId=${category.id}`}
+                        className="rounded-xl border bg-background/70 px-4 py-3 text-sm font-medium transition hover:border-primary/40 hover:bg-muted"
+                      >
+                        {localizeText(category.nameEn, category.nameAr, i18n.language)}
+                      </Link>
+                    ))}
               </div>
             </div>
           </div>
@@ -72,8 +74,8 @@ export function HomePage() {
           </Link>
         </div>
 
-        {loadingProducts || loadingCategories ? (
-          <LoadingState label={t('common:loading')} />
+        {loadingProducts ? (
+          <ProductGridSkeleton count={8} />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {(products?.items || []).map((product, index) => (

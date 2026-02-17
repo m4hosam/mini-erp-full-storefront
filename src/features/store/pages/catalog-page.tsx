@@ -8,7 +8,7 @@ import { useStoreCategories } from '@/features/store/hooks/use-store-categories'
 import { useStoreProducts } from '@/features/store/hooks/use-store-products';
 import { ProductCard } from '@/features/store/components/product-card';
 import { localizeText } from '@/lib/i18n/localize';
-import { LoadingState } from '@/components/common/loading-state';
+import { ProductGridSkeleton } from '@/components/common/skeletons';
 import { EmptyState } from '@/components/common/empty-state';
 
 const SORT_OPTIONS = [
@@ -68,7 +68,7 @@ export function CatalogPage() {
   }, []);
 
   return (
-    <div className="space-y-6">
+    <div className="page-enter space-y-6">
       <PageHeader title={t('store:catalog_title')} description={t('store:catalog_subtitle')} />
 
       <section className="rounded-3xl border bg-card/50 p-4 md:p-5">
@@ -144,7 +144,7 @@ export function CatalogPage() {
         </div>
       </section>
 
-      {isLoading ? <LoadingState label={t('common:loading')} /> : null}
+      {isLoading ? <ProductGridSkeleton count={12} /> : null}
 
       {!isLoading && isError ? (
         <EmptyState

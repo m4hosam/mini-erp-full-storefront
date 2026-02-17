@@ -27,7 +27,7 @@ export function TrackOrderPage() {
   const tracked = trackMutation.data;
 
   return (
-    <div className="space-y-6">
+    <div className="page-enter space-y-6">
       <PageHeader title={t('store:track_title')} description={t('store:track_subtitle')} />
 
       <section className="grid gap-6 lg:grid-cols-[420px_1fr]">

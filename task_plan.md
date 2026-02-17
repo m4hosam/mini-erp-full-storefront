@@ -4,7 +4,7 @@
 Build a production-grade, bilingual (English/Arabic), responsive e-commerce storefront with polished UI/UX, dark/light theming, and end-to-end integration with `STORE_API_GUIDE.md` APIs.
 
 ## Current Phase
-Phase 9
+Phase 10
 
 ## Phases
 
@@ -78,6 +78,14 @@ Phase 9
 - [ ] Run targeted lint and type-check for modified files (lint done; type-check blocked until `antd` can be installed)
 - **Status:** in_progress
 
+### Phase 10: UI/UX Elegance Pass (Animation + Skeleton Loading)
+- [x] Audit current loading/motion behavior and identify UX gaps
+- [x] Add reusable skeleton components for product grids, details, and list rows
+- [x] Add centralized motion utilities for page-enter and interactive polish
+- [x] Replace spinner-only loading states on storefront/account pages with contextual skeletons
+- [x] Run targeted lint + type-check on touched files and document outcomes
+- **Status:** complete
+
 ## Key Questions
 1. Should checkout require login by policy or continue supporting guest checkout as documented?
 2. Should we prioritize full order details and address edit UX next, or product discovery enhancements first?
@@ -96,6 +104,8 @@ Phase 9
 | Debounce catalog search query-parameter updates | Reduces excessive API calls while maintaining responsive filtering UX |
 | Move fallback route pages out of router file | Removes inline hardcoded UI, improves i18n coverage, and avoids fast-refresh lint exception |
 | Localize auth hook toasts and use shared error handler | Ensures consistent bilingual feedback and removes ad-hoc error formatting |
+| Replace spinner-only page loading with contextual skeleton layouts | Reduces perceived wait time and prevents layout shift during data fetches |
+| Centralize subtle motion via reusable utility classes (`page-enter`, `hover-lift`) | Keeps animations consistent, tasteful, and easy to maintain across pages |
 
 ## Errors Encountered
 | Error | Attempt | Resolution |

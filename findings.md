@@ -96,3 +96,31 @@
 ---
 *Update this file after every 2 view/browser/search operations*
 *This prevents visual information from being lost*
+
+## 2026-02-17 UI/UX Enhancement Audit (Current Request)
+- Existing loading UX relies primarily on `LoadingState` spinner component across catalog/product/home/orders/addresses pages.
+- Existing motion utilities are present (`animate-fade-up`, hero visual shells), but animation behavior is page-specific and not standardized for loading transitions.
+- Immediate opportunity: introduce reusable skeleton components (card/list/text blocks) and replace spinner-only loading on key storefront/account surfaces.
+- Immediate opportunity: add subtle, centralized page transition and hover/focus micro-interactions while respecting reduced-motion preferences.
+- Product/loading audit details:
+  - `home-page`, `catalog-page`, `product-page`, `my-orders-page`, `order-detail-page`, and `my-addresses-page` currently use blocking spinner loading rather than layout-preserving skeletons.
+  - Existing visual language already supports richer motion (`animate-fade-up`, gradients, hover transitions), so introducing shared `page-enter` and `hover-lift` utilities is low-risk and consistent.
+  - `checkout`, `track-order`, and auth pages already have stronger form UX patterns; they primarily need consistent page-entry animation for cohesion.
+
+## 2026-02-17 UI/UX Enhancement Implementation Notes
+- Added reusable skeleton compositions in `src/components/common/skeletons.tsx`:
+  - `ProductGridSkeleton`
+  - `ProductDetailsSkeleton`
+  - `ListSkeleton`
+  - `OrderDetailSkeleton`
+- Replaced spinner-only loading with contextual skeletons in:
+  - Home featured products (`home-page`)
+  - Catalog grid (`catalog-page`)
+  - Product details (`product-page`)
+  - Orders list/details (`my-orders-page`, `order-detail-page`)
+  - Addresses list (`my-addresses-page`)
+- Added shared motion utilities in `src/index.css`:
+  - `page-enter` for page-level reveal
+  - `hover-lift` for subtle card/button elevation
+  - `skeleton` + `skeleton-surface` with shimmer animation
+- Applied cohesive page-enter motion to checkout, tracking, login, and register pages for consistent navigation feel.

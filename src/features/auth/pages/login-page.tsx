@@ -29,7 +29,7 @@ export function LoginPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md space-y-6 rounded-3xl border bg-card/70 p-6 md:p-8">
+    <div className="page-enter mx-auto w-full max-w-md space-y-6 rounded-3xl border bg-card/70 p-6 md:p-8">
       <div className="space-y-1 text-center">
         <h1 className="text-2xl font-semibold">{t('auth:login_title')}</h1>
         <p className="text-sm text-muted-foreground">{t('auth:login_description')}</p>

@@ -37,7 +37,7 @@ export const ProductCard = memo(function ProductCard({ product }: ProductCardPro
     <article
       onMouseEnter={prefetchProduct}
       onFocusCapture={prefetchProduct}
-      className="group subtle-grid relative overflow-hidden rounded-3xl border bg-card/80 p-4 backdrop-blur-sm transition hover:-translate-y-1 hover:shadow-xl"
+      className="hover-lift group subtle-grid relative overflow-hidden rounded-3xl border bg-card/80 p-4 backdrop-blur-sm"
     >
       <div className="relative mb-4 aspect-square overflow-hidden rounded-2xl bg-muted/30">
         {product.imageUrl ? (

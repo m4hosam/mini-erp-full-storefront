@@ -2,12 +2,12 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from 'lucide-react';
 import { PageHeader } from '@/components/layout/page-header';
-import { LoadingState } from '@/components/common/loading-state';
 import { EmptyState } from '@/components/common/empty-state';
 import { StatusPill } from '@/components/common/status-pill';
 import { useMyOrder } from '@/features/orders/hooks/use-my-order';
 import { formatCurrency } from '@/lib/utils';
 import { toLocale } from '@/lib/i18n/localize';
+import { OrderDetailSkeleton } from '@/components/common/skeletons';
 
 export function OrderDetailPage() {
   const { t, i18n } = useTranslation(['common', 'store']);
@@ -16,7 +16,7 @@ export function OrderDetailPage() {
   const locale = toLocale(i18n.language);
 
   if (isLoading) {
-    return <LoadingState label={t('common:loading')} />;
+    return <OrderDetailSkeleton />;
   }
 
   if (!order) {
@@ -24,7 +24,7 @@ export function OrderDetailPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="page-enter space-y-6">
       <Link to="/account/orders" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="h-4 w-4" />
         {t('store:back_to_orders')}

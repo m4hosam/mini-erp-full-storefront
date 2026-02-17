@@ -4,9 +4,9 @@ import { ArrowLeft, ShoppingCart } from 'lucide-react';
 import { useStoreProduct } from '@/features/store/hooks/use-store-product';
 import { localizeText, toLocale } from '@/lib/i18n/localize';
 import { formatCurrency } from '@/lib/utils';
-import { LoadingState } from '@/components/common/loading-state';
 import { useCart } from '@/features/cart/stores/use-cart';
 import { EmptyState } from '@/components/common/empty-state';
+import { ProductDetailsSkeleton } from '@/components/common/skeletons';
 
 export function ProductPage() {
   const { t, i18n } = useTranslation(['common', 'store']);
@@ -15,7 +15,7 @@ export function ProductPage() {
   const { addItem } = useCart();
 
   if (isLoading) {
-    return <LoadingState label={t('common:loading')} />;
+    return <ProductDetailsSkeleton />;
   }
 
   if (isError || !product) {
@@ -27,7 +27,7 @@ export function ProductPage() {
   const locale = toLocale(i18n.language);
 
   return (
-    <div className="space-y-6">
+    <div className="page-enter space-y-6">
       <Link to="/shop" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="h-4 w-4" />
         {t('common:continue_shopping')}
